@@ -1,99 +1,166 @@
 ---
-// Homepage. Not grounded in a staged real-markup reference (the V2
-// homepage export wasn't part of the files read for this build) — section
-// choice/order is a reasonable generic default (Hero → About Us → featured
-// services → Why Choose Us → testimonials → CTA → location), easy to
-// reorder per client. About Us added 2026-09-08, directly beneath Hero
-// per direct instruction. ReviewsBand no longer lives here — it's mounted
-// site-wide via Footer.astro (also 2026-09-08). Testimonials are
-// CMS-powered (testimonials collection, also 2026-09-08) rather than a
-// hardcoded prop array. See Skeleton-Build-Spec.md §5/§6.
+// /index — the live Webflow homepage (div.main-wrapper), converted by
+// webflow-migrations/_tools/astroize.py with ASTROIZE_KEEP_IX=1: markup, ids, class names and the
+// data-w-id / inline IX start styles are Webflow's, so styles/site.css styles it and
+// src/scripts/ix2-lite.ts replays the site's own interactions. SEO title/description are live's.
+// Live quirks kept: no H1 on the page; the "Under construction / Coming soon" gallery tile; the Hours
+// link that dials (321) 406-1618 (template leftover); the address link goes nowhere (href="#");
+// the first "REQUEST A VISIT" button opens the Vetter portal without its vetId (as on live).
+// The hero background video is self-hosted (public/videos); the Vimeo video stays an embedly iframe.
 import BaseLayout from "../layouts/BaseLayout.astro";
-import Hero from "../components/Hero.astro";
-import Section from "../components/Section.astro";
-import ServiceGrid from "../components/ServiceGrid.astro";
-import FeatureSplit from "../components/FeatureSplit.astro";
-import TestimonialSlider from "../components/TestimonialSlider.astro";
-import CtaBand from "../components/CtaBand.astro";
-import LocationSection from "../components/LocationSection.astro";
-import BeforeYourVisit from "../components/BeforeYourVisit.astro";
-import { getFeaturedServices } from "../lib/data/services";
+import { Image } from "astro:assets";
 import { getSiteInfo } from "../lib/data/site";
-import { getAllTestimonials } from "../lib/data/testimonials";
-import { visitTips } from "../data/visit-tips";
-import bannerGeneric from "../assets/banner-generic.png";
+import { phoneHref } from "../lib/utils/phone";
+import img_dsc05965 from "../assets/pages/index/dsc05965.jpg";
+import img_review_us from "../assets/pages/index/review-us.jpg";
 
 const site = await getSiteInfo();
-const featuredServices = await getFeaturedServices();
-const testimonials = await getAllTestimonials();
+const tel = phoneHref(site);
 ---
 
-<BaseLayout title={`${site.practiceName} | Veterinary Care`} titleTemplate="full" description={`Compassionate veterinary care from ${site.practiceName}.`}>
-  <Hero
-    eyebrow="Welcome to"
-    heading={site.practiceName}
-    subheading="Compassionate, comprehensive care for every stage of your pet's life."
-    ctaText={site.bookingLabel || "Book Now"}
-    ctaHref={site.bookingUrl || "/contact-us"}
-    secondaryCtaText="Our Services"
-    secondaryCtaHref="/services"
-    image={bannerGeneric}
-  />
-
-  <div data-reveal>
-    <FeatureSplit heading="About Us" ctaText="Meet the Team" ctaHref="/meet-the-team">
-      <p>A short introduction to the practice goes here — replace with real client copy about who you are, how long you've served the area, and what pet owners can expect.</p>
-    </FeatureSplit>
-  </div>
-
-  {featuredServices.length > 0 && (
-    <div data-reveal>
-      <Section tone="soft">
-        <h2 class="home-heading">Our Services</h2>
-        <ServiceGrid services={featuredServices} />
-      </Section>
-    </div>
-  )}
-
-  <div data-reveal>
-    <FeatureSplit heading="Why Choose Us" ctaText="Our Services" ctaHref="/services" reverse>
-      <p>A short paragraph about the practice's approach to care goes here — replace with real client copy.</p>
-    </FeatureSplit>
-  </div>
-
-  <div data-reveal>
-    <Section tone="soft">
-      <BeforeYourVisit tips={visitTips} />
-    </Section>
-  </div>
-
-  <div data-reveal>
-    {/* dark tone, added with Section (2026-09-21) — proves the tone system's
-       heading/link contrast fix on a real page; also closes a real gap this
-       block had (every other home section has an intro heading, this
-       didn't). "alt" tone is Section's other dark option, meant for a
-       section with a real background image behind it — nothing on this
-       page needs that yet (see Plan.md item A4), so it isn't demoed here. */}
-    <Section tone="dark">
-      <h2 class="home-heading">What Our Clients Say</h2>
-      <TestimonialSlider
-        testimonials={testimonials.map((t) => ({
-          name: t.data.name,
-          testimonial: t.data.testimonial,
-          image: t.data.image,
-          imageAltText: t.data.imageAltText,
-        }))}
-      />
-    </Section>
-  </div>
-
-  <CtaBand heading="Ready to schedule a visit?" />
-
-  <div data-reveal>
-    <LocationSection />
-  </div>
+<BaseLayout title={"High-Quality Mobile Vet Hospital in Miami, FL I Healthy Paws"} titleTemplate="full" description={"Did You Search For \"Mobile Vet Near Me\"? We've Got You Covered. Healthy Paws Has Quality Vet Care In Miami."} breadcrumb={"Home"} wfPage="624de2ee363be4581c4a766e">
+<div class="main-wrapper">
+<div class="home-hero">
+<div data-poster-url="/videos/hero-video-poster.jpg" data-video-urls="/videos/hero-video.mp4,/videos/hero-video.webm" data-autoplay="true" data-loop="true" data-beta-bgvideo-upgrade="false" class="home-hero-video-background w-background-video w-background-video-atom"><video id="e4d533eb-77f5-1d3c-9239-f739ffd500f7-video" autoplay="" loop="" style="background-image:url(&quot;/videos/hero-video-poster.jpg&quot;)" muted="" playsinline="" data-object-fit="cover"><source src="/videos/hero-video.mp4" /><source src="/videos/hero-video.webm" /></video>
+<div class="container">
+<a href="/hablamos-espanol" class="button large w-button">Hablamos Español</a></div>
+<img src="/images/pages/index/closing-2-alt-white.svg" alt="" class="waves-divider" />
+<img src="/images/pages/index/closing-2-alt-mobile.svg" alt="" class="waves-divider waves-divider-mobile" /></div></div>
+<div data-w-id="5cfd9fea-ef39-4def-0234-ad32f4393e65" style="opacity:0" class="generic-section">
+<div class="container">
+<div class="compound-title">
+<div class="pre-title slide-in">Owner-Operated with a Great Team</div>
+<h2 class="section-title slide-in-2"><strong>SERVING Miami-Dade County.</strong><br /></h2></div>
+<div class="section-tagline slide-in-3">We are a full-service mobile animal hospital in Miami. We understand that your pet is an integral member of your family, and as a result, we are devoted to practicing compassionate and contemporary medicine. We treat your pet like they are one of our own, using the latest technology for a high-touch, high-care experience.</div>
+<div class="gallery-grid mt">
+<div class="gallery-coming-soon">
+<div class="under-construction">Under construction</div>
+<div class="text-block-5">Coming soon</div></div>
+<div id="w-node-_5cfd9fea-ef39-4def-0234-ad32f4393e76-1c4a766e" class="gallery-grid-item">
+<div class="gallery-grid-image _1"></div></div>
+<div class="gallery-grid-item">
+<div class="gallery-grid-image _2"></div></div>
+<div id="w-node-_5cfd9fea-ef39-4def-0234-ad32f4393e7a-1c4a766e" class="gallery-grid-item">
+<div class="gallery-grid-image _3"></div></div>
+<div id="w-node-_5cfd9fea-ef39-4def-0234-ad32f4393e7c-1c4a766e" class="gallery-grid-item">
+<div class="gallery-grid-image _4"></div></div>
+<div id="w-node-_5cfd9fea-ef39-4def-0234-ad32f4393e7e-1c4a766e" class="gallery-grid-item">
+<div class="gallery-grid-image _5"></div></div>
+<div class="gallery-grid-item">
+<div class="gallery-grid-image _6"></div></div>
+<div id="w-node-_5cfd9fea-ef39-4def-0234-ad32f4393e82-1c4a766e" class="gallery-grid-item">
+<div class="gallery-grid-image _7"></div></div></div>
+<div class="home-meet-social-wrapper">
+<a href="https://www.facebook.com/Healthy-Paws-Mobile-Veterinary-Services-1568643326798884/" target="_blank" class="social-icon alt w-inline-block">
+<img src="/images/pages/index/facebook-white.svg" alt="facebook icon" class="social-icon-image" /></a>
+<a href="https://www.yelp.com/biz/healthy-paws-mobile-vet-miami" target="_blank" class="social-icon alt w-inline-block">
+<img src="/images/pages/index/yelp-white.svg" alt="Yelp" class="social-icon-image" /></a>
+<a href="https://www.instagram.com/mobilehealthypaws/" target="_blank" class="social-icon alt w-inline-block">
+<div class="html-embed-4 w-embed"><svg width="100%" height="auto" viewbox="0 0 18 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <title id="catTitle">Instagram</title>
+  <desc id="catDesc">Visit and follow our Instagram profile.</desc>
+<path opacity="1" d="M9 2.35188C11.136 2.35188 11.3893 2.35938 12.2333 2.39562C14.4013 2.48813 15.414 3.4525 15.5127 5.47C15.5513 6.26062 15.5587 6.49813 15.5587 8.50063C15.5587 10.5037 15.5507 10.7406 15.5127 11.5312C15.4133 13.5469 14.4033 14.5131 12.2333 14.6056C11.3893 14.6419 11.1373 14.6494 9 14.6494C6.864 14.6494 6.61067 14.6419 5.76733 14.6056C3.594 14.5125 2.58667 13.5438 2.488 11.5306C2.44933 10.74 2.44133 10.5031 2.44133 8.5C2.44133 6.4975 2.45 6.26062 2.488 5.46938C2.58733 3.4525 3.59733 2.4875 5.76733 2.395C6.61133 2.35938 6.864 2.35188 9 2.35188ZM9 1C6.82733 1 6.55533 1.00875 5.702 1.045C2.79667 1.17 1.182 2.68125 1.04867 5.4075C1.00933 6.20813 1 6.46312 1 8.5C1 10.5369 1.00933 10.7925 1.048 11.5925C1.18133 14.3162 2.79333 15.83 5.70133 15.955C6.55533 15.9913 6.82733 16 9 16C11.1727 16 11.4453 15.9913 12.2987 15.955C15.2013 15.83 16.82 14.3188 16.9513 11.5925C16.9907 10.7925 17 10.5369 17 8.5C17 6.46312 16.9907 6.20813 16.952 5.40812C16.8213 2.68687 15.2073 1.17063 12.2993 1.04563C11.4453 1.00875 11.1727 1 9 1V1ZM9 4.64875C6.73133 4.64875 4.892 6.37313 4.892 8.5C4.892 10.6269 6.73133 12.3519 9 12.3519C11.2687 12.3519 13.108 10.6275 13.108 8.5C13.108 6.37313 11.2687 4.64875 9 4.64875ZM9 11C7.52733 11 6.33333 9.88125 6.33333 8.5C6.33333 7.11937 7.52733 6 9 6C10.4727 6 11.6667 7.11937 11.6667 8.5C11.6667 9.88125 10.4727 11 9 11ZM13.2707 3.59688C12.74 3.59688 12.31 4 12.31 4.49687C12.31 4.99375 12.74 5.39687 13.2707 5.39687C13.8007 5.39687 14.23 4.99375 14.23 4.49687C14.23 4 13.8007 3.59688 13.2707 3.59688Z" fill="#ffffff" stroke="#ffffff" stroke-width="0.2"></path>
+</svg></div></a></div></div></div>
+<div class="closing-section">
+<div class="container container-wide w-container">
+<img src="/images/pages/index/closing-2-alt-dark.svg" alt="" class="closing-image" /></div></div>
+<div class="home-sevices-section">
+<div class="container container-wide w-container">
+<div class="compound-title">
+<h2 class="section-title slide-in-2 white">Veterinary Services <span class="section-title-small">in Miami, FL</span></h2></div>
+<div class="featured-services-wrapper slide-in-3">
+<div class="featured-service-box">
+<img src="/images/pages/index/icon-emergency.svg" alt="" class="featured-service-box-icon" />
+<h3 class="featured-service-box-title">High Tech Local Laboratory</h3>
+<p class="featured-service-box-text">We use a local lab with diagnostic machines that are regularly calibrated and highly trained technical staff to process our samples.</p>
+<a href="/services/pet-laboratory-diagnostics-in-miami" class="button button-outline w-button">Learn More</a></div>
+<div class="featured-service-box">
+<img src="/images/pages/index/icon-dental-care.svg" alt="" class="featured-service-box-icon" />
+<h3 class="featured-service-box-title">Dental Care</h3>
+<p class="featured-service-box-text">Regular dental cleanings are important in maintaining your pet’s teeth as well as their overall health.</p>
+<a href="/services/dental-care/dog-cat-teeth-cleanings-in-miami" class="button button-outline w-button">Learn More</a></div>
+<div class="featured-service-box">
+<img src="/images/pages/index/icon-value-healthcare-2.svg" alt="" class="featured-service-box-icon" />
+<h3 class="featured-service-box-title">Preventive Care</h3>
+<p class="featured-service-box-text">When a baby kitten or puppy is born, its immune system is not yet mature; and therefore, they are vulnerable to infection. Vaccinations reduce that risk drastically.</p>
+<a href="/services/veterinary-wellness-examinations-in-miami" class="button button-outline w-button">Learn More</a></div></div></div></div>
+<div class="generic-section">
+<div class="coming-soon-wrapper">
+<div class="container">
+<div class="meet-section-wrapper">
+<div class="meet-section-content-wrapper">
+<div class="compound-title compound-title-left">
+<div class="pre-title">High Quality Veterinary Medicine</div>
+<h2 class="section-title">Meet Dr. Loretta Rodriguez</h2></div>
+<div class="section-tagline section-tagline-left">A second generation veterinarian with an appreciation for bunnies, pretty much sums her up. Dr. Lorie cultured her love for all animals since an early age, from pet earthworms to petting tigers, she was always interested in all things animal. Her mother, a veterinarian before her, was also a mixed animal practitioner and a rodeo competitor. Barrel racing and placing IVs she met Dr. Lorie’s father a farrier and horse trainer, whom still holds the national roping title in Cuba. It was no surprise that Doc followed in her mother’s footsteps and choose to study veterinary medicine when they immigrated to the USA. As a UF graduate Doc received an excellent foundational training, as well as a plethora of hand on experiences, but none compares to the skill set and passion taught at home. She’s not one for sugar coating, so expect her to be honest and direct. But, her staff and clients say she’s got a big heart and a kind smile so that helps soften the blow.<br /></div>
+<div class="cta-wrapper">
+<a href="/meet-the-team/#doctor" class="button w-button">More About Dr. Loretta Rodriguez</a></div></div>
+<div class="meet-section-image-wrapper slide-right-1">
+<Image src={img_dsc05965} alt="Dr. Loretta Rodriguez headshot" widths={[500, 800, 1080, img_dsc05965.width]} sizes="100vw" class="meet-section-image" /></div></div></div></div></div>
+<div data-w-id="3fd4eb90-2fb2-0471-375b-7fb912625ce1" style="opacity:0" class="generic-section">
+<div class="container">
+<div class="compound-title">
+<div class="pre-title slide-in">How it works</div>
+<h2 class="section-title slide-in-2"><strong>We Bring the Vet to Your Home</strong><br /></h2></div>
+<div class="section-tagline slide-in-3">A glimpse into how we care for your pet at home.</div>
+<div class="video-wrapper big w-container">
+<div style="padding-top:56.27659574468085%" class="video w-video w-embed"><iframe class="embedly-embed" src="https://cdn.embedly.com/widgets/media.html?src=https%3A%2F%2Fplayer.vimeo.com%2Fvideo%2F756566984%3Fh%3Dee364a9f94%26app_id%3D122963&amp;dntp=1&amp;display_name=Vimeo&amp;url=https%3A%2F%2Fplayer.vimeo.com%2Fvideo%2F756566984%3Fh%3Dee364a9f94&amp;image=http%3A%2F%2Fi.vimeocdn.com%2Fvideo%2F1519783350-a2a04420481db7554618e9ba9fd3cfe2868f65b856f4b9a2a51a12575d107c48-d_1280&amp;key=96f1f04c5f4143bcb0f2e68c87d65feb&amp;type=text%2Fhtml&amp;schema=vimeo" scrolling="no" allowfullscreen="" title="Healthy Paws - Dr. Rodriguez V.1 LOGO"></iframe></div></div>
+<div class="center-content _2em-m-top">
+<a href="https://petcare.vettersoftware.com/new-visit?" target="_blank" class="button button-cta w-button">REQUEST A VISIT</a>
+<a href="/faq" class="button hero-button uppercase w-button">Check OuR FAQs Page</a></div></div></div>
+<div class="cta-section">
+<div class="cta-section-wrapper">
+<div data-w-id="22d3590e-f42c-e639-adaf-ba77ae76293e" class="container slide-in-2 w-container">
+<div class="compound-title">
+<div class="pre-title">Do you need a pet check-up in Miami, FL?</div>
+<h2 class="section-title text-center">Don’t Wait, Schedule Today!</h2></div>
+<div class="cta-wrapper cta-wrapper-center no-grow">
+<a href="https://petcare.vettersoftware.com/new-visit?vetId=SFRqR0NZejRmTzh2M0pySEx1bVlPZ0xDTzROaXhiekRxU0FvN0VYaFdOOD06OpEC2-jAe-16bl9bAzZo-bw" target="_blank" class="nav-action-button nav-action-button-red big w-inline-block">
+<div>Request A Visit</div></a></div></div></div>
+<img src="/images/pages/index/624de2ee363be43fc04a78ad_wave.svg" alt="" class="waves-divider" /></div>
+<div class="reviews-section">
+<div class="container container-wide w-container">
+<div class="compound-title">
+<h2 class="section-title section-title-white section-title-white-shadow slide-in-3">Leave Us a Review</h2>
+<Image src={img_review_us} alt="" class="review-slide-authors-image" />
+<img src="/images/pages/index/stars.svg" alt="5 Stars" class="review-slide-arrows" /></div>
+<div class="cta-wrapper cta-wrapper-center slide-in-4">
+<a href="#" target="_blank" class="button button-cta rm-trigger w-button">Write A Review</a></div></div></div>
+<div id="Office-Hours" class="filled-section">
+<div class="container w-container">
+<div class="location-wrapper">
+<div class="location-column location-content-wrapper">
+<div class="compound-title compound-title-left">
+<div class="pre-title dark">High-Touch, Quality <br />Care For Your Pet</div>
+<h2 class="section-title">Contact Us Today!</h2>
+<div class="section-title-line-divider dark"></div></div>
+<div class="location-info-wrapper">
+<div class="location-info-column">
+<div class="location-info-block">
+<h3 class="location-info-block-title">Phone</h3>
+<a href={tel} class="location-info-block-link w-inline-block">
+<div>{site.phoneNumber}</div></a></div>
+<div class="location-info-block">
+<h3 class="location-info-block-title">Address</h3>
+<a href="#" target="_blank" class="location-info-block-link w-inline-block">
+<div>P.O. BOX 650805, <br />Miami, FL 33265</div></a></div>
+<div class="location-info-block">
+<h3 class="location-info-block-title">Hours</h3>
+<a href="tel:(321)406-1618" class="location-info-block-link w-inline-block">
+<div>Monday-Friday: 9:00 am - 5:00 pm<br />Saturday: 9:00 am - 12:00 pm<br /></div></a></div>
+<div class="location-info-block">
+<h3 class="location-info-block-title">Follow Us</h3>
+<div class="home-meet-social-wrapper left">
+<a href="https://www.facebook.com/Healthy-Paws-Mobile-Veterinary-Services-1568643326798884/" target="_blank" class="social-icon w-inline-block">
+<img src="/images/pages/index/facebook-white.svg" alt="facebook icon" class="social-icon-image" /></a>
+<a href="https://www.yelp.com/biz/healthy-paws-mobile-vet-miami" target="_blank" class="social-icon w-inline-block">
+<img src="/images/pages/index/yelp-white.svg" alt="Yelp" class="social-icon-image" /></a>
+<a href="https://www.instagram.com/mobilehealthypaws/" target="_blank" class="social-icon w-inline-block">
+<div class="html-embed-4 w-embed"><svg width="100%" height="auto" viewbox="0 0 18 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <title id="catTitle">Instagram</title>
+  <desc id="catDesc">Visit and follow our Instagram profile.</desc>
+<path opacity="1" d="M9 2.35188C11.136 2.35188 11.3893 2.35938 12.2333 2.39562C14.4013 2.48813 15.414 3.4525 15.5127 5.47C15.5513 6.26062 15.5587 6.49813 15.5587 8.50063C15.5587 10.5037 15.5507 10.7406 15.5127 11.5312C15.4133 13.5469 14.4033 14.5131 12.2333 14.6056C11.3893 14.6419 11.1373 14.6494 9 14.6494C6.864 14.6494 6.61067 14.6419 5.76733 14.6056C3.594 14.5125 2.58667 13.5438 2.488 11.5306C2.44933 10.74 2.44133 10.5031 2.44133 8.5C2.44133 6.4975 2.45 6.26062 2.488 5.46938C2.58733 3.4525 3.59733 2.4875 5.76733 2.395C6.61133 2.35938 6.864 2.35188 9 2.35188ZM9 1C6.82733 1 6.55533 1.00875 5.702 1.045C2.79667 1.17 1.182 2.68125 1.04867 5.4075C1.00933 6.20813 1 6.46312 1 8.5C1 10.5369 1.00933 10.7925 1.048 11.5925C1.18133 14.3162 2.79333 15.83 5.70133 15.955C6.55533 15.9913 6.82733 16 9 16C11.1727 16 11.4453 15.9913 12.2987 15.955C15.2013 15.83 16.82 14.3188 16.9513 11.5925C16.9907 10.7925 17 10.5369 17 8.5C17 6.46312 16.9907 6.20813 16.952 5.40812C16.8213 2.68687 15.2073 1.17063 12.2993 1.04563C11.4453 1.00875 11.1727 1 9 1V1ZM9 4.64875C6.73133 4.64875 4.892 6.37313 4.892 8.5C4.892 10.6269 6.73133 12.3519 9 12.3519C11.2687 12.3519 13.108 10.6275 13.108 8.5C13.108 6.37313 11.2687 4.64875 9 4.64875ZM9 11C7.52733 11 6.33333 9.88125 6.33333 8.5C6.33333 7.11937 7.52733 6 9 6C10.4727 6 11.6667 7.11937 11.6667 8.5C11.6667 9.88125 10.4727 11 9 11ZM13.2707 3.59688C12.74 3.59688 12.31 4 12.31 4.49687C12.31 4.99375 12.74 5.39687 13.2707 5.39687C13.8007 5.39687 14.23 4.99375 14.23 4.49687C14.23 4 13.8007 3.59688 13.2707 3.59688Z" fill="#ffffff" stroke="#ffffff" stroke-width="0.2"></path>
+</svg></div></a></div></div></div></div></div>
+<div class="location-column location-column-map">
+<div class="map-html-embed w-embed w-iframe"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d158684.3221117568!2d-80.3322717572967!3d25.784792816002945!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88d9b0a20ec8c111%3A0xff96f271ddad4f65!2sMiami%2C%20FL%2C%20USA!5e0!3m2!1sen!2sgt!4v1649720032106!5m2!1sen!2sgt" width="100%" height="450" frameborder="0" style="border:0;" allowfullscreen="" aria-hidden="false" tabindex="0" title="Location Map"></iframe></div></div></div></div></div></div>
 </BaseLayout>
-
-<style>
-  .home-heading { text-align: center; margin: 0 0 var(--space-lg); }
-</style>

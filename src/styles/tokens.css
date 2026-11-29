@@ -12,6 +12,11 @@
  * Values below are the REFERENCE/EXAMPLE palette (a navy + teal brand), not
  * a default look to keep — replace Tier 1 per client from their logo.
  *
+ * Healthy Paws: the Webflow Base variables (live :root, read 2026-11-29) are kept exact under
+ * their own names below (--main-blue, --cta, --cta-2, --cta-dark, --blue-10, --text, --white);
+ * the skeleton Tier 1 names map onto them (--main = cta blue, --main-dark = cta-dark navy,
+ * --main-light/--main-soft = main-blue teal). --text-muted and the backgrounds are derived.
+ *
  * ---------------------------------------------------------------------------
  * TIER 1 — BASE COLLECTION
  * A 1:1 mirror of the Webflow variable collection named "Base" (same 18
@@ -43,33 +48,39 @@
  */
 :root {
   /* --- Neutrals & text --------------------------------------------------- */
-  --white: #ffffff; /* page/card surface; text on dark */
-  --text: #333333; /* body copy */
-  --text-muted: #606f87; /* captions, meta, placeholders — brand hue, always
+  --white: #fcfcfc; /* page/card surface; text on dark */
+  --text: #444242; /* body copy */
+  --text-muted: #5c6470; /* captions, meta, placeholders — brand hue, always
                       visibly lighter than --text, AA on every light bg */
   --light-grey: #d1d1d1; /* neutral borders/dividers */
 
   /* --- Backgrounds (very soft, brand-tinted) ----------------------------- */
-  --solid-bg: #f3f5f8; /* soft section/card/hover background (opaque) */
-  --base-bg: #e8ecf17a; /* same tint @48% — for layering over images/other bgs */
-  --alt-bg: #1f304bcc; /* dark brand tint @80% — dark section over an image/pattern
+  --solid-bg: #f2f8f9; /* soft section/card/hover background (opaque) */
+  --base-bg: #e4f1f37a; /* same tint @48% — for layering over images/other bgs */
+  --alt-bg: #222557cc; /* dark brand tint @80% — dark section over an image/pattern
                           (white text stays AA even over a white page) */
 
   /* --- Brand ------------------------------------------------------------- */
-  --main: #16253c; /* primary brand; headings, links, primary buttons */
-  --main-dark: #070c13; /* darkest brand; footer bg, deep sections, hovers */
-  --main-light: #385f99; /* lighter brand; accents, focus ring, link hover */
-  --main-soft: #394b65; /* muted brand; subtle fills, borders on dark */
-  --cta: #008484; /* the action color: primary CTA buttons (white text is AA on it) */
-  --cta-hover: #00191a; /* CTA hover/pressed */
+  --main: #5e78b6; /* primary brand; headings, links, primary buttons */
+  --main-dark: #222557; /* darkest brand; footer bg, deep sections, hovers */
+  --main-light: #7abcc3; /* lighter brand; accents, focus ring, link hover */
+  --main-soft: #7abcc3; /* muted brand; subtle fills, borders on dark */
+  --cta: #5e78b6; /* the action color: primary CTA buttons (white text is AA on it) */
+  --cta-hover: #35388a; /* CTA hover/pressed */
 
   /* --- Translucent siblings & effects ------------------------------------ */
   --white-o85: #ffffffd9; /* white @85% — text on dark, glass panels */
-  --main-o50: #16253c80; /* --main @50% — image scrims, tinted overlays */
-  --main-soft-o50: #394b6580; /* --main-soft @50% */
+  --main-o50: #5e78b680; /* --main @50% — image scrims, tinted overlays */
+  --main-soft-o50: #7abcc380; /* --main-soft @50% */
   --overlay-color: #00000080; /* black @50% — modal/hero scrim */
   --shadow: #0000001a; /* black @10% — the shadow COLOR (see --shadow-* below) */
-
+  /* Webflow Base variables (live :root) read by the ported site.css */
+  --main-blue: #7abcc3;
+  --secondary-color: #444242;
+  --cta-2: #35388a;
+  --cta-dark: #222557;
+  --blue-10: #b9c1ce33;
+  
   /*
    * -------------------------------------------------------------------------
    * TIER 2 — SEMANTIC ROLES
@@ -81,7 +92,7 @@
   --on-cta: var(--white); /* text/icons on --cta buttons. The generator sets this
                             to --main-dark instead when the brand accent is too
                             light for white text. */
-  --focus-ring: var(--main-light); /* :focus-visible outline color */
+  --focus-ring: var(--main-dark); /* :focus-visible outline color  */
 
   /* Header state (JS toggles .is-scrolled; Header.astro re-points these) */
   --header-bg: transparent;
@@ -107,8 +118,8 @@
   --space-2xl: 4rem;
 
   /* Type */
-  --font-body: "Inter", system-ui, sans-serif; /* loaded by styles/fonts.css — per-client: swap both, see that file */
-  --font-heading: var(--font-body);
+  --font-body: "Montserrat", sans-serif; /* loaded by styles/fonts.css — per-client: swap both, see that file */
+  --font-heading: Arial, "Helvetica Neue", Helvetica, sans-serif;
   --font-size-xs: 0.75rem;
   --font-size-sm: 0.875rem;
   --font-size-md: 1.1rem;
@@ -176,4 +187,106 @@
   --color-warning: #92400e; /* amber-800ish — warning text/icon */
   --color-warning-bg: #fef3c7; /* amber-100ish — warning background */
   --color-warning-code-bg: #00000014; /* black @8% — inline <code> highlight inside a warning */
+
+  /* --- Webflow literals (ported from the live stylesheet) --- */
+  --wf-000000: #000000;
+  --wf-00000000: #00000000;
+  --wf-00000014: #00000014;
+  --wf-0000001a: #0000001a;
+  --wf-00000026: #00000026;
+  --wf-00000033: #00000033;
+  --wf-0000004d: #0000004d;
+  --wf-00000066: #00000066;
+  --wf-00000080: #00000080;
+  --wf-000000b3: #000000b3;
+  --wf-000000d9: #000000d9;
+  --wf-000000e6: #000000e6;
+  --wf-0082f3: #0082f3;
+  --wf-00aeef00: #00aeef00;
+  --wf-068dc1: #068dc1;
+  --wf-09304d33: #09304d33;
+  --wf-0d0d0d: #0d0d0d;
+  --wf-0d0d0dbf: #0d0d0dbf;
+  --wf-144e73: #144e73;
+  --wf-1877f2: #1877f2;
+  --wf-19d5eb: #19d5eb;
+  --wf-1e4863: #1e4863;
+  --wf-1e4863e6: #1e4863e6;
+  --wf-222222: #222222;
+  --wf-22222266: #22222266;
+  --wf-224b69: #224b69;
+  --wf-23468c: #23468c;
+  --wf-2895f7: #2895f7;
+  --wf-2a0c1a: #2a0c1a;
+  --wf-2d83b9: #2d83b9;
+  --wf-2e2e2e: #2e2e2e;
+  --wf-333333: #333333;
+  --wf-3898ec: #3898ec;
+  --wf-3c763d: #3c763d;
+  --wf-401227: #401227;
+  --wf-404040: #404040;
+  --wf-424244: #424244;
+  --wf-436592: #436592;
+  --wf-4e9fd8: #4e9fd8;
+  --wf-545455: #545455;
+  --wf-5a9aa2: #5a9aa2;
+  --wf-60809e: #60809e;
+  --wf-609ca3: #609ca3;
+  --wf-666f77: #666f77;
+  --wf-6b8c3b: #6b8c3b;
+  --wf-7abcc3c7: #7abcc3c7;
+  --wf-84b1b6: #84b1b6;
+  --wf-868686: #868686;
+  --wf-8fb1df6e: #8fb1df6e;
+  --wf-999999: #999999;
+  --wf-9bbce84a: #9bbce84a;
+  --wf-a7d7dd: #a7d7dd;
+  --wf-a7d7dd36: #a7d7dd36;
+  --wf-aaadb0: #aaadb0;
+  --wf-beceb9a1: #beceb9a1;
+  --wf-bfdceb6b: #bfdceb6b;
+  --wf-c7e1e4: #c7e1e4;
+  --wf-c8c8c8: #c8c8c8;
+  --wf-cccccc: #cccccc;
+  --wf-dbe5ee: #dbe5ee;
+  --wf-dddddd: #dddddd;
+  --wf-dff0d8: #dff0d8;
+  --wf-duration-0: 0ms; /* instant (ReputationModal step swap) */
+  --wf-duration-100: 100ms;
+  --wf-duration-1000: 1000ms;
+  --wf-duration-150: 150ms;
+  --wf-duration-200: 200ms;
+  --wf-duration-300: 300ms;
+  --wf-duration-500: 500ms;
+  --wf-duration-700: 700ms;
+  --wf-duration-800: 800ms;
+  --wf-e2e2e2: #e2e2e2;
+  --wf-ease-1: cubic-bezier(.6,.04,.98,.335);
+  --wf-ease-2: cubic-bezier(.755,.05,.855,.06);
+  --wf-ease-in-quart: cubic-bezier(0.895, 0.03, 0.685, 0.22);
+  --wf-ease-out-quart: cubic-bezier(0.165, 0.84, 0.44, 1);
+  --wf-eb4335: #eb4335;
+  --wf-ec6e00: #ec6e00;
+  --wf-eeeeee: #eeeeee;
+  --wf-f0c4cc6b: #f0c4cc6b;
+  --wf-f3cdd3: #f3cdd3;
+  --wf-f3cdd3c7: #f3cdd3c7;
+  --wf-f3f3f3: #f3f3f3;
+  --wf-f72f51: #f72f51;
+  --wf-faf6ed: #faf6ed;
+  --wf-fafdffa6: #fafdffa6;
+  --wf-ff0000: #ff0000;
+  --wf-ff8c00: #ff8c00;
+  --wf-ff9500: #ff9500;
+  --wf-ffdede: #ffdede;
+  --wf-ffff00: #ffff00;
+  --wf-ffffff: #ffffff;
+  --wf-ffffff33: #ffffff33;
+  --wf-ffffff66: #ffffff66;
+  --wf-ffffff87: #ffffff87;
+  --wf-ffffffa1: #ffffffa1;
+  --wf-ffffffa6: #ffffffa6;
+  --wf-ffffffd9: #ffffffd9;
+
+  /* Webflow interaction timings (IX2) used by Header/Footer/Interactions */
 }

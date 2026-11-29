@@ -74,38 +74,56 @@ export interface SiteInfo {
   // use e.g. ["LocalBusiness", "ProfessionalService"]. A mobile business
   // also sets mobileVet + serviceAreaOfCoverage (→ areaServed).
   businessSchemaType?: string | string[];
+  // Google Tag Manager container id (e.g. "GTM-XXXXXXX"). BaseLayout loads it when set.
+  gtmId?: string;
+  // Thin promo bar above the header (Webflow "info side bar"). Omit to hide it.
+  announcement?: { text: string; linkText?: string; href?: string };
+  // Header "Pet portal" button and For Pet Owners menu item (Webflow navbar).
+  petPortalUrl?: string;
+  // "Order Food and Meds" nav item — the practice's online pharmacy.
+  pharmacyUrl?: string;
 }
 
-// Placeholder example data — replace during client intake. Kept non-empty
-// so components/pages have something real to render while the skeleton is
-// being built and reviewed.
+// Healthy Paws (Miami FL, mobile practice) — from the live Webflow site (site 624de2ee363be42a154a766c,
+// healthypawsinc.com), 2026-11-29. No Practice Information CMS collection: everything is static
+// markup. The site shows and dials (305) 709-6380 (no separate tracking number; a few contact
+// blocks dial +13054247885 instead — reported, not copied). Mobile vet: the only address shown is
+// P.O. Box 650805, Miami, FL 33265. Email info@healthypawsinc.com (contact pages).
+// googleWidgetId = the live pill's own widget id (4.7, 82 reviews). googleReviewsLink and
+// facebookReviewsLink are Healthy Paws' own: live's review popup still links to Fetch A Vet's.
 export const siteInfo: SiteInfo = {
-  practiceName: "[Practice Name]",
-  phoneNumber: "(000) 000-0000",
-  email: "hello@example.com",
-  address: "123 Main St",
-  addressLine2: "[City, ST 00000]",
-  bookingUrl: "/appointment-request",
-  bookingLabel: "Book Now",
-  cityState: "[City, ST]",
-  hours: "<p>Mon&ndash;Fri: 8am&ndash;6pm<br>Sat: 9am&ndash;1pm<br>Sun: Closed</p>",
-  // Exactly 160 characters — replace during client intake with real copy.
-  footerAbout:
-    "[Practice Name] provides compassionate, high-quality veterinary care for dogs, cats, and other companion animals throughout [City, ST] and the surrounding area.",
-  // Example values — replace during client intake. Kept non-empty (same
-  // reasoning as the other placeholder fields above) so ReputationWidget's
-  // "leave a public review" stage actually has links to render instead of
-  // silently filtering all three out.
-  googleReviewsLink: "https://g.page/r/example/review",
-  facebookReviewsLink: "https://www.facebook.com/example/reviews",
-  yelpReviewLink: "https://www.yelp.com/biz/example",
-  googleRating: 4.8, // example value — matches the real V2 export's placeholder rating
-  googleReviewCount: 120, // example value only, not sourced from anywhere real
-  url: "https://example.com", // REPLACE with the real domain before launch — see the field comment above
-  // Placeholder mark + wordmark (scripts/generate-logo-placeholders.mjs) —
-  // proves Header's crossfade renders end-to-end. REPLACE both with the
-  // client's real logo files before launch (same public/ paths, or update
-  // these to point at new ones).
-  logoWhite: "/logo-white.svg",
-  logoColor: "/logo-color.svg",
+  practiceName: "Healthy Paws",
+  phoneNumber: "(305) 709-6380",
+  email: "info@healthypawsinc.com",
+  address: "P.O. Box 650805",
+  addressLine2: "Miami, FL 33265",
+  addressLocality: "Miami",
+  addressRegion: "FL",
+  postalCode: "33265",
+  showStreetAddress: false,
+  mobileVet: true,
+  serviceAreaOfCoverage: "Miami-Dade County",
+  businessSchemaType: "VeterinaryCare",
+  bookingUrl:
+    "https://petcare.vettersoftware.com/new-visit?vetId=SFRqR0NZejRmTzh2M0pySEx1bVlPZ0xDTzROaXhiekRxU0FvN0VYaFdOOD06OpEC2-jAe-16bl9bAzZo-bw",
+  bookingLabel: "Request A Visit",
+  businessDescription:
+    "Healthy Paws is a full-service mobile animal hospital in Miami serving Miami-Dade County, caring for dogs, cats, rabbits, horses, cows, goats, sheep, pigs and chickens at home.",
+  openingHoursSpecification: [
+    { dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "09:00", closes: "17:00" },
+    { dayOfWeek: ["Saturday"], opens: "09:00", closes: "12:00" },
+  ],
+  hours: "<p>Monday-Friday: 9:00 am - 5:00 pm<br />Saturday: 9:00 am - 12:00 pm</p>",
+  mapEmbedLink:
+    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d158684.3221117568!2d-80.3322717572967!3d25.784792816002945!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88d9b0a20ec8c111%3A0xff96f271ddad4f65!2sMiami%2C%20FL%2C%20USA!5e0!3m2!1sen!2sgt!4v1649720032106!5m2!1sen!2sgt",
+  googleReviewsLink: "https://search.google.com/local/writereview?placeid=ChIJQx_29rXp2YgRIn12FpeTVCo",
+  facebookReviewsLink: "https://www.facebook.com/Healthy-Paws-Mobile-Veterinary-Services-1568643326798884/reviews",
+  googleRating: 4.8,
+  googleWidgetId: "ChIJQx_29rXp2YgRIn12FpeTVCo",
+  cityState: "Miami, FL",
+  url: "https://www.healthypawsinc.com",
+  logoColor: "/images/pages/header/logo.svg",
+  gtmId: "GTM-N6JBD2K8",
+  pharmacyUrl:
+    "https://healthypaws.securevetsource.com/site/view/site/view/HomeDelivery.pml?retUrl=https://www.healthypawsinc.com/&cmsTitle=Healthy%20Paws",
 };
