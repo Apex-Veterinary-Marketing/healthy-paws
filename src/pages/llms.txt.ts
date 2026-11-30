@@ -7,20 +7,13 @@
 // something this endpoint can generate; see Plan.md §8.
 import type { APIRoute } from "astro";
 import { getSiteInfo } from "../lib/data/site";
-import { getAllServiceCategories } from "../lib/data/serviceCategories";
-import { getAllServices } from "../lib/data/services";
-import { stripHtml } from "../lib/utils/stripHtml";
 import { BLOG_BASE } from "../lib/data/blog";
 
 export const GET: APIRoute = async ({ site }) => {
   const base = site!;
   const url = (path: string) => new URL(path, base).href;
 
-  const [siteInfo, categories, services] = await Promise.all([
-    getSiteInfo(),
-    getAllServiceCategories(),
-    getAllServices(),
-  ]);
+  const siteInfo = await getSiteInfo();
 
   const lines: string[] = [];
   lines.push(`# ${siteInfo.practiceName}`);
@@ -33,29 +26,33 @@ export const GET: APIRoute = async ({ site }) => {
   lines.push(`> ${summary}${location ? ` ${location}` : ""}${siteInfo.phoneNumber ? ` · ${siteInfo.phoneNumber}` : ""}`);
   lines.push("");
 
+  // Healthy Paws: the live site's own pages (static Webflow pages, no services collection).
+  const pages: [string, string][] = [
+    ["Home", "/"], ["Meet Our Team", "/meet-the-team"], ["All Services", "/services-2"],
+    ["Low Cost Vaccine Clinic", "/low-cost-vaccine-clinic"], ["FAQs", "/faq"], ["Resources", "/resources"],
+    ["Hablamos Español", "/hablamos-espanol"], ["Contact Us", "/general-requests"], ["Blog", BLOG_BASE],
+  ];
+  const services: [string, string][] = [
+    ["Chickens", "/veterinary-services-for-chickens"], ["Goats & Sheep", "/veterinary-services-for-goats-sheep"],
+    ["Pigs", "/veterinary-sevices-for-pigs"], ["Cows", "/veterinary-services-for-cows"],
+    ["Horses", "/veterinary-services-for-horses"], ["Rabbits", "/rabbit-services"],
+    ["Wellness Care", "/services/veterinary-wellness-examinations-in-miami"],
+    ["Vaccinations", "/services/dog-cat-vaccinations-in-miami"],
+    ["Digital Ultrasound", "/services/pet-digital-veterinary-radiology-in-miami"],
+    ["Laboratory Diagnostics", "/services/pet-laboratory-diagnostics-in-miami"],
+    ["In-Home Euthanasia", "/services/in-home-euthanasia"],
+    ["Allergy Consults", "/services/pet-allergy-testing-in-miami"],
+    ["Cautery & Cryotherapy", "/services/pet-cautery-cryotherapy"],
+    ["Teeth Extractions", "/services/dental-care/veterinary-tooth-extractions-in-miami"],
+    ["Dental Cleanings", "/services/dental-care/dog-cat-teeth-cleanings-in-miami"],
+    ["Small Mass Removal", "/services/veterinary-small-mass-removal-in-miami"],
+  ];
   lines.push("## Pages");
-  lines.push(`- [Home](${url("/")})`);
-  lines.push(`- [Meet the Team](${url("/meet-the-team")})`);
-  lines.push(`- [Services](${url("/services")})`);
-  lines.push(`- [FAQ](${url("/faq")})`);
-  lines.push(`- [Contact](${url("/general-information-request")})`);
-  lines.push(`- [Blog](${url(BLOG_BASE)})`);
+  for (const [n, p] of pages) lines.push(`- [${n}](${url(p)})`);
   lines.push("");
-
-  if (categories.length > 0) {
-    lines.push("## Services");
-    for (const category of categories) {
-      const inCategory = services.filter((s) => s.data.serviceCategory.some((ref) => ref.id === category.id));
-      if (inCategory.length === 0) continue;
-      lines.push(`### ${category.data.name}`);
-      for (const service of inCategory) {
-        const name = service.data.customName || service.data.name;
-        const summary = service.data.metaDescription || service.data.featuredText;
-        lines.push(`- [${name}](${url(`/services/${service.id}`)})${summary ? `: ${stripHtml(summary)}` : ""}`);
-      }
-    }
-    lines.push("");
-  }
+  lines.push("## Services");
+  for (const [n, p] of services) lines.push(`- [${n}](${url(p)})`);
+  lines.push("");
 
   const body = lines.join("\n").trimEnd() + "\n";
   return new Response(body, { headers: { "Content-Type": "text/plain; charset=utf-8" } });

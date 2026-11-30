@@ -117,6 +117,12 @@ const blog = defineCollection({
       // Webflow replica: the CMS item's createdOn. The Webflow blog lists sort by it (newest first)
       // while showing the first-publish date (pubDate), so listings sort by this when it is set.
       createdOn: z.coerce.date().optional(),
+      // Healthy Paws replica: the live post shows its date field under the H1 (dateLabel, empty on a
+      // few old posts) and a second date as a badge on the thumbnail (thumbnailDateLabel); the Blog
+      // page lists posts in the live order (listOrder, 0 = first).
+      dateLabel: z.string().optional(),
+      thumbnailDateLabel: z.string().optional(),
+      listOrder: z.number().optional(),
     }),
 });
 

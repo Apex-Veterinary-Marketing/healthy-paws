@@ -6,7 +6,7 @@
 // Converted from the live homepage 2026-11-29 by a script (same transforms as Fetch A Vet's):
 // dropdowns open on click (data-hover="false") at every width, the collapsed mobile menu moves into
 // .w-nav-overlay like webflow.js does. Services → Dogs & Cats → Dental Care / Surgery is three levels
-// deep, as on live. Live quirks kept: the hidden (.hide) New Client Form item; "How Did We do?"
+// deep, as on live. Removed: the hidden (.hide) New Client Form item (its page does not exist). Kept: "How Did We do?"
 // opens the review popup. Not ported: the hidden telemedicine modal inside the slide-in bar (a
 // template leftover, display:none with no trigger). Request A Visit = Vetter Software portal.
 import { getSiteInfo } from "../lib/data/site";
@@ -81,7 +81,6 @@ const isCurrent = (href: string) => path === href;
 <a href="/blog" {...current("/blog")} class:list={["dropdown-link w-dropdown-link", { "w--current": isCurrent("/blog") }]}>Our Blog</a>
 <a href="/faq" {...current("/faq")} class:list={["dropdown-link w-dropdown-link", { "w--current": isCurrent("/faq") }]}>FAQs</a>
 <a href="/resources" {...current("/resources")} class:list={["dropdown-link w-dropdown-link", { "w--current": isCurrent("/resources") }]}>Resources</a>
-<a href="/policies/new-client" {...current("/policies/new-client")} class:list={["dropdown-link hide w-dropdown-link", { "w--current": isCurrent("/policies/new-client") }]}>New Client Form</a>
 <a href="/howd-we-do" {...current("/howd-we-do")} class:list={["dropdown-link w-dropdown-link", { "w--current": isCurrent("/howd-we-do") }]}>How&#x27;d We Do?</a></nav></div>
 <a href="https://healthypaws.securevetsource.com/site/view/site/view/HomeDelivery.pml?retUrl=https://www.healthypawsinc.com/&amp;cmsTitle=Healthy%20Paws" target="_blank" class="nav-link w-nav-link">Online Pharmacy</a>
 <a href="/general-requests" {...current("/general-requests")} class:list={["nav-link w-nav-link", { "w--current": isCurrent("/general-requests") }]}>Contact Us</a></nav>

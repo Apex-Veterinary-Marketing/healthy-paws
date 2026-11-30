@@ -1,0 +1,246 @@
+---
+// /low-cost-vaccine-clinic — the live Webflow page (div.main-wrapper) converted by webflow-migrations/_tools/astroize.py
+// with ASTROIZE_KEEP_IX=1 (Healthy Paws, 2026-11-29; scripts/migration/gen_page.py): markup, copy,
+// data-w-id and inline IX start styles are Webflow's; styles/site.css styles it and
+// src/scripts/ix2-lite.ts replays the interactions. SEO title/description are live's.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { Image } from "astro:assets";
+import { getSiteInfo } from "../lib/data/site";
+import { phoneHref } from "../lib/utils/phone";
+import img_vaccines from "../assets/pages/low-cost-vaccine-clinic/vaccines.jpg";
+import img_petnest_hero_service_dog_8 from "../assets/pages/low-cost-vaccine-clinic/petnest-hero-service-dog-8.jpg";
+import img_petnest_hero_service_dog_10 from "../assets/pages/low-cost-vaccine-clinic/petnest-hero-service-dog-10.jpg";
+import img_petnest_hero_service_cat_12 from "../assets/pages/low-cost-vaccine-clinic/petnest-hero-service-cat-12.jpg";
+import img_petnest_hero_service_cat_4 from "../assets/pages/low-cost-vaccine-clinic/petnest-hero-service-cat-4.jpg";
+
+const site = await getSiteInfo();
+const tel = phoneHref(site);
+---
+
+<BaseLayout title={"Low Cost Vaccine Clinic"} titleTemplate="full" description={"Dr. Loretta Rodriguez Is A Highly-rated, experienced, Doctor! Our Staff Treats Your Pet Like One Of Their Own. Call Us Today & Schedule Your Appointment."} breadcrumb={"Low Cost Vaccine Clinic"} wfPage="633b0600e9bf1125505170e9">
+<div class="main-wrapper">
+<div class="page-header-low-cost-vaccine top">
+<div class="container">
+<h1>Low Cost Vaccine Clinic</h1></div>
+<img src="/images/pages/low-cost-vaccine-clinic/closing-2-alt-white.svg" alt="" class="waves-divider" />
+<img src="/images/pages/low-cost-vaccine-clinic/closing-2-alt-mobile.svg" alt="" class="waves-divider waves-divider-mobile" /></div>
+<div data-w-id="f9995cf6-3eea-9634-3795-d0c700c06bf4" style="opacity:0" class="generic-section">
+<div class="container">
+<div class="compound-title">
+<div class="pre-title slide-in">Vaccinations for Your Pet</div>
+<h2 class="section-title slide-in-2">Low-cost vaccine clinic in Homestead, Fl.</h2></div>
+<div class="slide-in-3 w-richtext">
+<p>We offer a low cost vaccine clinic in Homestead, FI once a month. There you can get your pets up to date on their annual vaccines, rabies tags, preventatives, and basic screening tests such as heartworm and fecal testing. We also offer nail trims and anal gland expression. </p></div>
+<Image src={img_vaccines} alt="" widths={[500, 800, 1080, img_vaccines.width]} sizes="(max-width: 1500px) 100vw, 1500px" class="team-image" /></div></div>
+<div class="generic-section">
+<div class="container">
+<p class="text-center medium"><strong>Rabies</strong>: $28 for 1 year or $75 for 3 years<br /><strong>Microchips</strong>: Lifetime registration for $85<br /><strong>Proheart</strong>: Heartworm prevention (HW) for 6 months in 1 injection</p>
+<div class="vaccinces-pack-left">
+<div class="meet-section-content-wrapper">
+<div class="compound-title compound-title-left">
+<h2 class="vaccine-title">Adult Dog Pack</h2>
+<div class="vaccine-prices">$140</div></div>
+<div class="vaccine-details w-richtext">
+<p>Includes</p>
+<p>Rabies, DA2PP, Bordetella,<strong> Leptospirosis</strong> (4-way) And HW Test<br /></p></div></div>
+<div class="meet-section-image-wrapper slide-right-1 photo-right">
+<Image src={img_petnest_hero_service_dog_8} alt="" widths={[500, 800, 1080, img_petnest_hero_service_dog_8.width]} sizes="(max-width: 1919px) 100vw, 1920px" class="meet-section-image" /></div></div>
+<div class="vaccines-pack-right">
+<div class="meet-section-image-wrapper">
+<Image src={img_petnest_hero_service_dog_10} alt="" widths={[500, 800, 1080, img_petnest_hero_service_dog_10.width]} sizes="(max-width: 1919px) 100vw, 1920px" class="meet-section-image" /></div>
+<div class="vaccines-detail-right">
+<div class="compound-title compound-title-left">
+<h2 class="vaccine-title-right">Puppy Pack</h2>
+<div class="vaccine-prices-right">$85/95/105</div></div>
+<div class="vaccine-details align-left w-richtext">
+<p>For each dose 1, 2, and 3</p>
+<p>DA2PP, Bordetella, Deworming, Rabies, HW and Flea Prevention<br /></p></div></div></div>
+<div class="vaccinces-pack-left">
+<div class="meet-section-content-wrapper">
+<div class="compound-title compound-title-left">
+<h2 class="vaccine-title">Adult Cat Pack</h2>
+<div class="vaccine-prices">$130</div></div>
+<div class="vaccine-details w-richtext">
+<p>Includes</p>
+<p>FVRCP, Rabies, Feline leukemia, HW and Flea prevention (<strong>2 months</strong>)</p></div></div>
+<div class="meet-section-image-wrapper slide-right-1 photo-right">
+<Image src={img_petnest_hero_service_cat_12} alt="" widths={[500, 800, 1080, img_petnest_hero_service_cat_12.width]} sizes="(max-width: 1919px) 100vw, 1920px" class="meet-section-image" /></div></div>
+<div class="vaccines-pack-right">
+<div class="meet-section-image-wrapper">
+<Image src={img_petnest_hero_service_cat_4} alt="" widths={[500, 800, 1080, img_petnest_hero_service_cat_4.width]} sizes="(max-width: 1919px) 100vw, 1920px" class="meet-section-image" /></div>
+<div class="vaccines-detail-right">
+<div class="compound-title compound-title-left">
+<h2 class="vaccine-title-right">Kitten Pack</h2>
+<div class="vaccine-prices-right">$85/95/117</div></div>
+<div class="vaccine-details align-left w-richtext">
+<p>For each dose 1, 2, and 3</p>
+<p>FVRCP, <strong>Feline leukemia, </strong>Rabies, Deworming, HW and Flea prevention<br /></p></div></div></div></div></div>
+<div class="filled-section">
+<div class="container narrow w-container">
+<h2 class="text-center">Remember!</h2>
+<div class="text-center-bold">Puppies should be started on heartworm prevention by 8 weeks of age.<br /><br />Dogs must have proof of a negative heartworm test, done within a year, or have a test done on the same day to get more heartworm prevention.</div></div></div>
+<div class="generic-section">
+<div class="container-products responsive">
+<h2 class="products-tittle">Our Products</h2>
+<div class="product-wrapper">
+<h4 class="product-title"><strong>Trifexis (heartworm &amp; flea)</strong><br /></h4>
+<div class="w-layout-grid grid-3-columns hide">
+<div id="w-node-_6e2367f6-2f87-c08c-d0ed-5610c48e2056-505170e9" class="grid-main">Size</div>
+<div id="w-node-_1cca903a-1a64-d8a6-51d1-9a6a6ca840c9-505170e9" class="grid-main">6 mo</div>
+<div id="w-node-fe8b6691-5686-f889-312a-d687aeab1afc-505170e9" class="grid-main">Per Pill</div>
+<div id="w-node-_1debe19a-c006-71be-08e0-ae853e1669d1-505170e9">5-10 lbs	       </div>
+<div id="w-node-_3ee4a83a-3424-6925-2547-f071d0adaaa7-505170e9">$122</div>
+<div id="w-node-a9ab853e-0188-ae67-28b2-0a7988c5f028-505170e9">$21.50</div>
+<div id="w-node-cdf704f5-8919-4e2f-60fa-9f993bec5b4b-505170e9" class="text-block-9">10-20 lbs</div>
+<div id="w-node-da500377-8393-49c7-2d36-537d6e91f424-505170e9" class="text-block-10">$125</div>
+<div id="w-node-e88df232-63a2-a40e-8ecc-9f7399281250-505170e9" class="text-block-11">$22.50</div>
+<div id="w-node-_9a5dde4d-fec1-14a6-2453-3024b84cdc35-505170e9">20-40 lbs</div>
+<div id="w-node-_49b18679-00a1-7a2f-a001-f8bad9b85f8c-505170e9">$126</div>
+<div id="w-node-_32497221-f221-b172-eb4b-fab58298be0c-505170e9">$23</div>
+<div id="w-node-_6381ef47-3623-b69f-93c4-9ef4a5f32501-505170e9" class="line-color">40-60 lbs</div>
+<div id="w-node-bfa0a739-68a0-40e0-25e1-2b49eb373bba-505170e9" class="line-color">$128</div>
+<div id="w-node-_90214a1c-6dd7-9ea8-1e73-336f02c7a131-505170e9" class="line-color">$23.50</div>
+<div id="w-node-_5bae4e55-a451-5b22-6196-4a7e925dd232-505170e9">60-120 lbs</div>
+<div id="w-node-_7510b3f5-2b1c-946f-ee5c-92674ad96f81-505170e9">$140</div>
+<div id="w-node-_8030a8dd-2ed8-d573-ed49-4adae3118186-505170e9">$25</div></div>
+<div class="w-layout-grid grid-3-columns">
+<div id="w-node-eb835015-ac05-a81c-2f97-994cf4aaaf2d-505170e9" class="grid-main">Size</div>
+<div id="w-node-eb835015-ac05-a81c-2f97-994cf4aaaf2f-505170e9" class="grid-main">6 mo</div>
+<div id="w-node-eb835015-ac05-a81c-2f97-994cf4aaaf31-505170e9" class="grid-main">Per Pill</div>
+<div id="w-node-eb835015-ac05-a81c-2f97-994cf4aaaf4b-505170e9">60-120 lbs</div>
+<div id="w-node-eb835015-ac05-a81c-2f97-994cf4aaaf4d-505170e9">$140</div>
+<div id="w-node-eb835015-ac05-a81c-2f97-994cf4aaaf4f-505170e9">$25</div></div></div>
+<div class="product-wrapper">
+<h4 class="product-title"><strong>Heartguard Plus</strong><br /></h4>
+<h4 class="product-detail"><strong class="bold-text-2">(flavored heartworm pill, also kills hookworms) 6mo</strong><br /></h4>
+<div class="w-layout-grid grid-2-columns-copy">
+<div id="w-node-a6e3f1ef-82d7-43b4-07a4-b0024ffe2d34-505170e9" class="grid-main">Size</div>
+<div id="w-node-a6e3f1ef-82d7-43b4-07a4-b0024ffe2d38-505170e9" class="grid-main">Per Pill</div>
+<div id="w-node-a6e3f1ef-82d7-43b4-07a4-b0024ffe2d3a-505170e9">Up to 25 lbs</div>
+<div id="w-node-a6e3f1ef-82d7-43b4-07a4-b0024ffe2d3c-505170e9">$50</div>
+<div id="w-node-a6e3f1ef-82d7-43b4-07a4-b0024ffe2d42-505170e9" class="text-block-10">26-50 lbs</div>
+<div id="w-node-a6e3f1ef-82d7-43b4-07a4-b0024ffe2d44-505170e9" class="text-block-11">$67</div>
+<div id="w-node-a6e3f1ef-82d7-43b4-07a4-b0024ffe2d46-505170e9">51-100 lbs</div>
+<div id="w-node-a6e3f1ef-82d7-43b4-07a4-b0024ffe2d4a-505170e9">$75</div></div>
+<h4 class="paragraph"><strong class="bold-text-2">Proheart 6 mo heartworm prevention in 1 shot! It’s $20 more to weight ranges</strong><br /></h4></div>
+<div class="product-wrapper">
+<h4 class="product-title"><strong>Advantage Multi Topical</strong><br /></h4>
+<h4 class="product-detail"><strong class="bold-text-2">(liquid topical- heartworm, fleas, also kills round &amp; hookworms)</strong><br /></h4>
+<h4 class="animal-title hide"><strong class="bold-text-3">Cats</strong><br /></h4>
+<div class="w-layout-grid grid-3-columns hide">
+<div id="w-node-_52ee5824-433b-8930-fe80-ca2b4ca6435e-505170e9" class="grid-main">Size</div>
+<div id="w-node-_52ee5824-433b-8930-fe80-ca2b4ca64360-505170e9" class="grid-main">6 mo</div>
+<div id="w-node-_52ee5824-433b-8930-fe80-ca2b4ca64362-505170e9" class="grid-main">Per Tube</div>
+<div id="w-node-_52ee5824-433b-8930-fe80-ca2b4ca64364-505170e9">5-9 lbs</div>
+<div id="w-node-_52ee5824-433b-8930-fe80-ca2b4ca64366-505170e9">$90</div>
+<div id="w-node-_52ee5824-433b-8930-fe80-ca2b4ca64368-505170e9">$18</div>
+<div id="w-node-_52ee5824-433b-8930-fe80-ca2b4ca6436a-505170e9" class="text-block-9">9-18 lbs</div>
+<div id="w-node-_52ee5824-433b-8930-fe80-ca2b4ca6436c-505170e9" class="text-block-10">$95</div>
+<div id="w-node-_52ee5824-433b-8930-fe80-ca2b4ca6436e-505170e9" class="text-block-11">$20</div></div>
+<h4 class="animal-title"><strong class="bold-text-3">Dogs</strong><br /></h4>
+<div class="w-layout-grid grid-3-columns">
+<div id="w-node-_3d64479e-9018-c40e-80f0-cbcaaa8194f0-505170e9" class="grid-main">Size</div>
+<div id="w-node-_3d64479e-9018-c40e-80f0-cbcaaa8194f2-505170e9" class="grid-main">6 mo</div>
+<div id="w-node-_3d64479e-9018-c40e-80f0-cbcaaa8194f4-505170e9" class="grid-main">Per Tube</div>
+<div id="w-node-_3d64479e-9018-c40e-80f0-cbcaaa8194f6-505170e9">85-136 lbs</div>
+<div id="w-node-_3d64479e-9018-c40e-80f0-cbcaaa8194f8-505170e9">$130</div>
+<div id="w-node-_3d64479e-9018-c40e-80f0-cbcaaa8194fa-505170e9">$24</div></div></div>
+<div class="product-wrapper">
+<h4 class="product-title"><strong>Sentinel Spectrum</strong><br /></h4>
+<h4 class="product-detail"><strong class="bold-text-2">(flavored heartworm pill, also kills hookworms, whipworms, tapeworms AND helps control fleas) 6mo</strong><br /></h4>
+<div class="w-layout-grid grid-2-columns-copy">
+<div id="w-node-_75a29e66-d2ba-7763-c93b-d43a51bea19b-505170e9" class="grid-main">Size</div>
+<div id="w-node-_75a29e66-d2ba-7763-c93b-d43a51bea19d-505170e9" class="grid-main">Per Pill</div>
+<div id="w-node-_75a29e66-d2ba-7763-c93b-d43a51bea19f-505170e9">Up to 8 lbs</div>
+<div id="w-node-_75a29e66-d2ba-7763-c93b-d43a51bea1a1-505170e9">$52</div>
+<div id="w-node-_2d54b3fe-532c-f985-258c-0553d081b154-505170e9" class="text-block-10">8-25 lbs</div>
+<div id="w-node-_22a02387-84d2-ce3b-29e1-4db8e888ca22-505170e9" class="text-block-10">$54</div>
+<div id="w-node-_13ceff9c-6ffa-3efa-ade5-98e1e928ada3-505170e9">26-50 lbs</div>
+<div id="w-node-f6f5998f-bcde-181e-ff8b-2193ba0fb4c2-505170e9">$65</div>
+<div id="w-node-_2763e348-22fe-5683-61d2-69ea470992b4-505170e9" class="text-block-10">51-100 lbs</div>
+<div id="w-node-e05ceb55-f987-437a-889f-6968a3ddc87c-505170e9" class="text-block-10">$78</div></div></div>
+<div class="product-wrapper">
+<h4 class="product-title"><strong>Bravecto</strong><br /></h4>
+<h4 class="product-detail"><strong class="bold-text-2">At least 12 weeks of flea and tick coverage.</strong><br /></h4>
+<div class="w-layout-grid grid-2-columns-copy">
+<div id="w-node-_0177bd2c-9da7-f38d-c5af-eb38bd366c9b-505170e9" class="grid-main">Size</div>
+<div id="w-node-_0177bd2c-9da7-f38d-c5af-eb38bd366c9d-505170e9" class="grid-main">Per Pill</div>
+<div id="w-node-_0177bd2c-9da7-f38d-c5af-eb38bd366c9f-505170e9">Any size</div>
+<div id="w-node-_0177bd2c-9da7-f38d-c5af-eb38bd366ca1-505170e9">$75</div></div></div></div></div>
+<div data-w-id="24b02ee7-cca0-1f8c-ff24-1239870109b3" style="opacity:0" class="generic-section-2">
+<div class="container">
+<div class="compound-title">
+<div class="pre-title slide-in">Vaccinations for Your Pet</div>
+<h2 class="section-title slide-in-2">Vaccines information</h2></div>
+<div class="slide-in-3-center w-richtext">
+<p>We offer a low-cost vaccine clinic in Homestead, FI once a month. There you can get your pets up to date on their annual vaccines, rabies tags, preventatives, and basic screening tests such as heartworm and fecal testing. We also offer nail trims and anal gland expression. </p>
+<p> </p>
+<p>If you are interested in attending the clinic give our office a call so that we can discuss which of your pets need services and what those services are, we can add you to the list; a few days before the clinic we will call you with your scheduled time block. </p>
+<p>You are given a 30-min window to arrive for your appointment, if you arrive after your time slot you will have to wait until we have an opening (another no show) or until the end after we have seen everyone with a time slot that arrived on time.</p>
+<p>Several people are given the same time slot because we have a few teams working at once, those arriving during their time slot will be seen by order of arrival. </p>
+<p>Anyone who changes their appointment by requesting additional services or bringing additional pets WITHOUT PRIOR NOTIFICATION, may be asked to come another day depending on the request. Please, when you call discuss upfront who you are bringing and what they need to that we can assist you as quickly as possible.</p>
+<p>Clinics dates may change pending weather, so please keep this in mind. </p>
+<p>Absolutely no emergency services at this clinic.</p>
+<p>‍</p></div>
+<div class="compound-title">
+<h2 class="section-title slide-in-2">Clinic Time</h2></div>
+<div class="div-block-14">
+<div class="rich-text-block-3 w-richtext">
+<p class="paragraph"><strong>9am - 12pm<br />Saturday<br />‍<br />Bunny Farm <br />18525 SW 177 Ave <br />Miami, FL 3318<br />‍<br />305-709-6380</strong></p></div>
+<div class="div-block-12">
+<h5 id="w-node-f10deb64-f02c-4645-7e88-b1a5e9a9a596-505170e9" class="time-title sub-title"><strong>Saturdays</strong><br /></h5>
+<div><strong>Jan 10</strong></div>
+<div><strong>April 11 </strong></div>
+<div><strong>Feb 07</strong></div>
+<div><strong>May 02</strong></div>
+<div><strong>March 14		</strong></div>
+<div><strong>		 June 13</strong></div>
+<div id="w-node-_1a6c15d4-7e13-ec84-f652-f1ccf493b6ca-505170e9"><strong>Dates may change call first.</strong></div></div></div></div></div>
+<div class="cta-section">
+<div class="cta-section-wrapper">
+<div data-w-id="22d3590e-f42c-e639-adaf-ba77ae76293e" class="container slide-in-2 w-container">
+<div class="compound-title">
+<div class="pre-title">Do you need a pet check-up in Miami, FL?</div>
+<h2 class="section-title text-center">Don’t Wait, Schedule Today!</h2></div>
+<div class="cta-wrapper cta-wrapper-center no-grow">
+<a href="https://petcare.vettersoftware.com/new-visit?vetId=SFRqR0NZejRmTzh2M0pySEx1bVlPZ0xDTzROaXhiekRxU0FvN0VYaFdOOD06OpEC2-jAe-16bl9bAzZo-bw" target="_blank" class="nav-action-button nav-action-button-red big w-inline-block">
+<div>Request A Visit</div></a></div></div></div>
+<img src="/images/pages/low-cost-vaccine-clinic/624de2ee363be43fc04a78ad_wave.svg" alt="" class="waves-divider" /></div>
+<div id="Office-Hours" class="filled-section">
+<div class="container w-container">
+<div class="location-wrapper">
+<div class="location-column location-content-wrapper">
+<div class="compound-title compound-title-left">
+<div class="pre-title dark">High-Touch, Quality <br />Care For Your Pet</div>
+<h2 class="section-title">Contact Us Today!</h2>
+<div class="section-title-line-divider dark"></div></div>
+<div class="location-info-wrapper">
+<div class="location-info-column">
+<div class="location-info-block">
+<h3 class="location-info-block-title">Phone</h3>
+<a href={tel} class="location-info-block-link w-inline-block">
+<div>(305) 709-6380</div></a></div>
+<div class="location-info-block">
+<h3 class="location-info-block-title">Address</h3>
+<a href="#" target="_blank" class="location-info-block-link w-inline-block">
+<div>P.O. BOX 650805, <br />Miami, FL 33265</div></a></div>
+<div class="location-info-block">
+<h3 class="location-info-block-title">Hours</h3>
+<a href={tel} class="location-info-block-link w-inline-block">
+<div>Monday-Friday: 9:00 am - 5:00 pm<br />Saturday: 9:00 am - 12:00 pm<br /></div></a></div>
+<div class="location-info-block">
+<h3 class="location-info-block-title">Follow Us</h3>
+<div class="home-meet-social-wrapper left">
+<a href="https://www.facebook.com/Healthy-Paws-Mobile-Veterinary-Services-1568643326798884/" target="_blank" class="social-icon w-inline-block">
+<img src="/images/pages/low-cost-vaccine-clinic/facebook-white.svg" alt="facebook icon" class="social-icon-image" /></a>
+<a href="https://www.yelp.com/biz/healthy-paws-mobile-vet-miami" target="_blank" class="social-icon w-inline-block">
+<img src="/images/pages/low-cost-vaccine-clinic/yelp-white.svg" alt="Yelp" class="social-icon-image" /></a>
+<a href="https://www.instagram.com/mobilehealthypaws/" target="_blank" class="social-icon w-inline-block">
+<div class="html-embed-4 w-embed"><svg width="100%" height="auto" viewBox="0 0 18 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <title id="catTitle">Instagram</title>
+  <desc id="catDesc">Visit and follow our Instagram profile.</desc>
+<path opacity="1" d="M9 2.35188C11.136 2.35188 11.3893 2.35938 12.2333 2.39562C14.4013 2.48813 15.414 3.4525 15.5127 5.47C15.5513 6.26062 15.5587 6.49813 15.5587 8.50063C15.5587 10.5037 15.5507 10.7406 15.5127 11.5312C15.4133 13.5469 14.4033 14.5131 12.2333 14.6056C11.3893 14.6419 11.1373 14.6494 9 14.6494C6.864 14.6494 6.61067 14.6419 5.76733 14.6056C3.594 14.5125 2.58667 13.5438 2.488 11.5306C2.44933 10.74 2.44133 10.5031 2.44133 8.5C2.44133 6.4975 2.45 6.26062 2.488 5.46938C2.58733 3.4525 3.59733 2.4875 5.76733 2.395C6.61133 2.35938 6.864 2.35188 9 2.35188ZM9 1C6.82733 1 6.55533 1.00875 5.702 1.045C2.79667 1.17 1.182 2.68125 1.04867 5.4075C1.00933 6.20813 1 6.46312 1 8.5C1 10.5369 1.00933 10.7925 1.048 11.5925C1.18133 14.3162 2.79333 15.83 5.70133 15.955C6.55533 15.9913 6.82733 16 9 16C11.1727 16 11.4453 15.9913 12.2987 15.955C15.2013 15.83 16.82 14.3188 16.9513 11.5925C16.9907 10.7925 17 10.5369 17 8.5C17 6.46312 16.9907 6.20813 16.952 5.40812C16.8213 2.68687 15.2073 1.17063 12.2993 1.04563C11.4453 1.00875 11.1727 1 9 1V1ZM9 4.64875C6.73133 4.64875 4.892 6.37313 4.892 8.5C4.892 10.6269 6.73133 12.3519 9 12.3519C11.2687 12.3519 13.108 10.6275 13.108 8.5C13.108 6.37313 11.2687 4.64875 9 4.64875ZM9 11C7.52733 11 6.33333 9.88125 6.33333 8.5C6.33333 7.11937 7.52733 6 9 6C10.4727 6 11.6667 7.11937 11.6667 8.5C11.6667 9.88125 10.4727 11 9 11ZM13.2707 3.59688C12.74 3.59688 12.31 4 12.31 4.49687C12.31 4.99375 12.74 5.39687 13.2707 5.39687C13.8007 5.39687 14.23 4.99375 14.23 4.49687C14.23 4 13.8007 3.59688 13.2707 3.59688Z" fill="#ffffff" stroke="#ffffff" stroke-width="0.2"></path>
+</svg></div></a></div></div></div></div></div>
+<div class="location-column location-column-map">
+<div class="map-html-embed w-embed w-iframe"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d158684.3221117568!2d-80.3322717572967!3d25.784792816002945!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88d9b0a20ec8c111%3A0xff96f271ddad4f65!2sMiami%2C%20FL%2C%20USA!5e0!3m2!1sen!2sgt!4v1649720032106!5m2!1sen!2sgt" width="100%" height="450" frameborder="0" style="border:0;" allowfullscreen="" aria-hidden="false" tabindex="0" title="Location Map"></iframe></div></div></div></div></div></div>
+</BaseLayout>

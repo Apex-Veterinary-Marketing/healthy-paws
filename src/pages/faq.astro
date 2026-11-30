@@ -1,0 +1,132 @@
+---
+// /faq — the live Webflow page (div.main-wrapper) converted by webflow-migrations/_tools/astroize.py
+// with ASTROIZE_KEEP_IX=1 (Healthy Paws, 2026-11-29; scripts/migration/gen_page.py): markup, copy,
+// data-w-id and inline IX start styles are Webflow's; styles/site.css styles it and
+// src/scripts/ix2-lite.ts replays the interactions. SEO title/description are live's.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { Image } from "astro:assets";
+import { getSiteInfo } from "../lib/data/site";
+import { phoneHref } from "../lib/utils/phone";
+import img_review_us from "../assets/pages/faq/review-us.jpg";
+
+const site = await getSiteInfo();
+const tel = phoneHref(site);
+---
+
+<BaseLayout title={"FAQ"} titleTemplate="full" description={""} breadcrumb={"Frequently Asked Questions"} wfPage="627b478c519efcf63f34841a">
+<div class="main-wrapper">
+<div class="home-hero">
+<div data-poster-url="/videos/hero-video-poster.jpg" data-video-urls="/videos/hero-video.mp4,/videos/hero-video.webm" data-autoplay="true" data-loop="true" data-beta-bgvideo-upgrade="false" class="home-hero-video-background w-background-video w-background-video-atom"><video id="1d2a36b3-c548-2e8a-9919-06d37d1e8dd5-video" autoplay="" loop="" style="background-image:url(&quot;/videos/hero-video-poster.jpg&quot;)" muted="" playsinline="" data-object-fit="cover"><source src="/videos/hero-video.mp4" /><source src="/videos/hero-video.webm" /></video>
+<div class="container">
+<h1>Frequently Asked Questions</h1></div>
+<img src="/images/pages/faq/closing-2-alt-white.svg" alt="" class="waves-divider" />
+<img src="/images/pages/faq/closing-2-alt-mobile.svg" alt="" class="waves-divider waves-divider-mobile" /></div></div>
+<div data-w-id="f9995cf6-3eea-9634-3795-d0c700c06bf4" style="opacity:0" class="generic-section">
+<div class="container">
+<div class="faq-trigger">
+<div class="faq-header">
+<h4 class="faq-title"><strong>How does it work?</strong><br /></h4>
+<div class="accordion-icon w-icon-dropdown-toggle"></div></div>
+<div class="faq-content">
+<div class="page-rt w-richtext">
+<p>Call, email, or text to schedule an appointment, let us know what your pet&#x27;s medical concern is (itchy skin, stinky ears, difficulty walking, annual vaccines, etc) and we will come to you. We will treat your pet(s) at your home and issue any necessary documentation (health certificates, rabies tags (ONLY Miami-Dade County) and certificate, death certificates, etc). If lab samples are collected for submission to the lab when the results become available we will call you to discuss them and make further recommendations.<br /></p></div>
+<div class="w-container">
+<div style="padding-top:56.27659574468085%" class="video w-video w-embed"><iframe class="embedly-embed" src="https://cdn.embedly.com/widgets/media.html?src=https%3A%2F%2Fplayer.vimeo.com%2Fvideo%2F756566984%3Fh%3Dee364a9f94%26app_id%3D122963&amp;dntp=1&amp;display_name=Vimeo&amp;url=https%3A%2F%2Fplayer.vimeo.com%2Fvideo%2F756566984%3Fh%3Dee364a9f94&amp;image=http%3A%2F%2Fi.vimeocdn.com%2Fvideo%2F1519783350-a2a04420481db7554618e9ba9fd3cfe2868f65b856f4b9a2a51a12575d107c48-d_1280&amp;key=96f1f04c5f4143bcb0f2e68c87d65feb&amp;type=text%2Fhtml&amp;schema=vimeo" scrolling="no" allowfullscreen="" title="Healthy Paws - Dr. Rodriguez V.1 LOGO"></iframe></div></div></div></div>
+<div class="faq-trigger">
+<div class="faq-header">
+<h4 class="faq-title"><strong>Do you accept Care Credit, Insurance Plans or Installment Payments?</strong><br /></h4>
+<div class="accordion-icon w-icon-dropdown-toggle"></div></div>
+<div class="faq-content">
+<div class="page-rt w-richtext">
+<p>We are now accepting care credit (<a href="https://www.carecredit.com/"><strong>www.CareCredit.com</strong></a>)in order to offer our clients better financing options. Click the link to the right to apply for Care Credit if you do not already have the card. When you schedule an appointment with us, please let us know that you are interested in paying with care credit. </p>
+<p>For most insurance plans we can file the necessary documentation to help you get your claim submitted, just make sure you discuss this with us prior to the rendition of services.<br /></p></div></div></div>
+<div class="faq-trigger">
+<div class="faq-header">
+<h4 class="faq-title"><strong>What payment options do you accept?</strong><br /></h4>
+<div class="accordion-icon w-icon-dropdown-toggle"></div></div>
+<div class="faq-content">
+<div class="page-rt w-richtext">
+<p>We accept all major credit and debit cards, checks, care credit and cash as forms of payment. Pricing is discussed with you upfront, if you agree to the services then payment is collected upon rendition of services unless another option has been discussed and decided upon before hand. (We do not accept payment in the form of fish, favors, food stamps, alcohol, horses, puppies, or fruits......you know who you are.)<br /></p></div></div></div>
+<div class="faq-trigger">
+<div class="faq-header">
+<h4 class="faq-title"><strong>With how much time in advance do I need to schedule an appointment?</strong><br /></h4>
+<div class="accordion-icon w-icon-dropdown-toggle"></div></div>
+<div class="faq-content">
+<div class="page-rt w-richtext">
+<p>Appointments fill up fairly quickly and we are usually booked a week in advance, but give us a call and we will see if we still have availability and will work hard to get you scheduled. There is no guarantee that we will be able to give you an appointment the same day, though we will try very hard to do so, please keep this in mind.<br /></p></div></div></div>
+<div class="faq-trigger">
+<div class="faq-header">
+<h4 class="faq-title"><strong>My brother lives one block away and he wants an appointment to see his dog too, can you do that and how much will you charge us both?</strong><br /></h4>
+<div class="accordion-icon w-icon-dropdown-toggle"></div></div>
+<div class="faq-content">
+<div class="page-rt w-richtext">
+<p>We can certainly do that! As far as pricing structure, if you have other friends, family members, neighbors, frienemies, etc that live close and want a price break we recommend you invite them over and then you guys can split the travel fee among you all. However, if we have to pack up and drive, even if it is to your next-door neighbors house, that would be a separate travel fee for each.<br /></p>
+<p>For Example:</p>
+<p>If you are planning a Pet-A-Paloosa block party where the whole block is meeting up at Pepe&#x27;s house for pet vaccines, chips, and drinks that would be one travel fee divided among everybody. However, if Tia Nena does not want to load Pelusa into the car and drive one street over to join the party, Tia Nena will be charged a separate travel fee for Pelusa. (Thank you Fernando and the block for this real life example.) </p></div></div></div>
+<div class="faq-trigger">
+<div class="faq-header">
+<h4 class="faq-title"><strong>Would you approve an order from 1800 Pet Meds, Dr. Fosters and Smith, and other online pharmacies?</strong><br /></h4>
+<div class="accordion-icon w-icon-dropdown-toggle"></div></div>
+<div class="faq-content">
+<div class="page-rt w-richtext">
+<p>Sure we would!  If, we have seen your pet in the last year, your pet is up to date on what it needs to have that order filled (heartworm test negative if requesting heartworm prevention meds), it&#x27;s appropriate for your pet, etc. If requesting meds give us 1 week to complete your request and also text us letting us know you&#x27;ve placed an order. Include your name, pet&#x27;s name, the medication and the online pharmacy you used to order. Also, keep in mind that we will price match most major pharmacies and mail out the product to you directly or it can be picked up at one of our vaccine clinics.</p></div></div></div></div></div>
+<div class="filled-section">
+<div class="container narrow w-container">
+<h2 class="text-center">Clear as mud.</h2>
+<div class="text-center">We hope these Frequently Asked Questions were helpful, if there is something you think we should add or that needs clarification please do not hesitate to let us know.</div></div></div>
+<div class="cta-section">
+<div class="cta-section-wrapper">
+<div data-w-id="22d3590e-f42c-e639-adaf-ba77ae76293e" class="container slide-in-2 w-container">
+<div class="compound-title">
+<div class="pre-title">Do you need a pet check-up in Miami, FL?</div>
+<h2 class="section-title text-center">Don’t Wait, Schedule Today!</h2></div>
+<div class="cta-wrapper cta-wrapper-center no-grow">
+<a href="https://petcare.vettersoftware.com/new-visit?vetId=SFRqR0NZejRmTzh2M0pySEx1bVlPZ0xDTzROaXhiekRxU0FvN0VYaFdOOD06OpEC2-jAe-16bl9bAzZo-bw" target="_blank" class="nav-action-button nav-action-button-red big w-inline-block">
+<div>Request A Visit</div></a></div></div></div>
+<img src="/images/pages/faq/624de2ee363be43fc04a78ad_wave.svg" alt="" class="waves-divider" /></div>
+<div class="reviews-section">
+<div class="container container-wide w-container">
+<div class="compound-title">
+<h2 class="section-title section-title-white section-title-white-shadow slide-in-3">Leave Us a Review</h2>
+<Image src={img_review_us} alt="" class="review-slide-authors-image" />
+<img src="/images/pages/faq/stars.svg" alt="5 Stars" class="review-slide-arrows" /></div>
+<div class="cta-wrapper cta-wrapper-center slide-in-4">
+<a href="#" target="_blank" class="button button-cta rm-trigger w-button">Write A Review</a></div></div></div>
+<div id="Office-Hours" class="filled-section">
+<div class="container w-container">
+<div class="location-wrapper">
+<div class="location-column location-content-wrapper">
+<div class="compound-title compound-title-left">
+<div class="pre-title dark">High-Touch, Quality <br />Care For Your Pet</div>
+<h2 class="section-title">Contact Us Today!</h2>
+<div class="section-title-line-divider dark"></div></div>
+<div class="location-info-wrapper">
+<div class="location-info-column">
+<div class="location-info-block">
+<h3 class="location-info-block-title">Phone</h3>
+<a href={tel} class="location-info-block-link w-inline-block">
+<div>(305) 709-6380</div></a></div>
+<div class="location-info-block">
+<h3 class="location-info-block-title">Address</h3>
+<a href="#" target="_blank" class="location-info-block-link w-inline-block">
+<div>P.O. BOX 650805, <br />Miami, FL 33265</div></a></div>
+<div class="location-info-block">
+<h3 class="location-info-block-title">Hours</h3>
+<a href={tel} class="location-info-block-link w-inline-block">
+<div>Monday-Friday: 9:00 am - 5:00 pm<br />Saturday: 9:00 am - 12:00 pm<br /></div></a></div>
+<div class="location-info-block">
+<h3 class="location-info-block-title">Follow Us</h3>
+<div class="home-meet-social-wrapper left">
+<a href="https://www.facebook.com/Healthy-Paws-Mobile-Veterinary-Services-1568643326798884/" target="_blank" class="social-icon w-inline-block">
+<img src="/images/pages/faq/facebook-white.svg" alt="facebook icon" class="social-icon-image" /></a>
+<a href="https://www.yelp.com/biz/healthy-paws-mobile-vet-miami" target="_blank" class="social-icon w-inline-block">
+<img src="/images/pages/faq/yelp-white.svg" alt="Yelp" class="social-icon-image" /></a>
+<a href="https://www.instagram.com/mobilehealthypaws/" target="_blank" class="social-icon w-inline-block">
+<div class="html-embed-4 w-embed"><svg width="100%" height="auto" viewBox="0 0 18 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <title id="catTitle">Instagram</title>
+  <desc id="catDesc">Visit and follow our Instagram profile.</desc>
+<path opacity="1" d="M9 2.35188C11.136 2.35188 11.3893 2.35938 12.2333 2.39562C14.4013 2.48813 15.414 3.4525 15.5127 5.47C15.5513 6.26062 15.5587 6.49813 15.5587 8.50063C15.5587 10.5037 15.5507 10.7406 15.5127 11.5312C15.4133 13.5469 14.4033 14.5131 12.2333 14.6056C11.3893 14.6419 11.1373 14.6494 9 14.6494C6.864 14.6494 6.61067 14.6419 5.76733 14.6056C3.594 14.5125 2.58667 13.5438 2.488 11.5306C2.44933 10.74 2.44133 10.5031 2.44133 8.5C2.44133 6.4975 2.45 6.26062 2.488 5.46938C2.58733 3.4525 3.59733 2.4875 5.76733 2.395C6.61133 2.35938 6.864 2.35188 9 2.35188ZM9 1C6.82733 1 6.55533 1.00875 5.702 1.045C2.79667 1.17 1.182 2.68125 1.04867 5.4075C1.00933 6.20813 1 6.46312 1 8.5C1 10.5369 1.00933 10.7925 1.048 11.5925C1.18133 14.3162 2.79333 15.83 5.70133 15.955C6.55533 15.9913 6.82733 16 9 16C11.1727 16 11.4453 15.9913 12.2987 15.955C15.2013 15.83 16.82 14.3188 16.9513 11.5925C16.9907 10.7925 17 10.5369 17 8.5C17 6.46312 16.9907 6.20813 16.952 5.40812C16.8213 2.68687 15.2073 1.17063 12.2993 1.04563C11.4453 1.00875 11.1727 1 9 1V1ZM9 4.64875C6.73133 4.64875 4.892 6.37313 4.892 8.5C4.892 10.6269 6.73133 12.3519 9 12.3519C11.2687 12.3519 13.108 10.6275 13.108 8.5C13.108 6.37313 11.2687 4.64875 9 4.64875ZM9 11C7.52733 11 6.33333 9.88125 6.33333 8.5C6.33333 7.11937 7.52733 6 9 6C10.4727 6 11.6667 7.11937 11.6667 8.5C11.6667 9.88125 10.4727 11 9 11ZM13.2707 3.59688C12.74 3.59688 12.31 4 12.31 4.49687C12.31 4.99375 12.74 5.39687 13.2707 5.39687C13.8007 5.39687 14.23 4.99375 14.23 4.49687C14.23 4 13.8007 3.59688 13.2707 3.59688Z" fill="#ffffff" stroke="#ffffff" stroke-width="0.2"></path>
+</svg></div></a></div></div></div></div></div>
+<div class="location-column location-column-map">
+<div class="map-html-embed w-embed w-iframe"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d158684.3221117568!2d-80.3322717572967!3d25.784792816002945!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88d9b0a20ec8c111%3A0xff96f271ddad4f65!2sMiami%2C%20FL%2C%20USA!5e0!3m2!1sen!2sgt!4v1649720032106!5m2!1sen!2sgt" width="100%" height="450" frameborder="0" style="border:0;" allowfullscreen="" aria-hidden="false" tabindex="0" title="Location Map"></iframe></div></div></div></div></div></div>
+</BaseLayout>

@@ -16,7 +16,7 @@ export const BLOG_BASE = "/blog";
 export const POSTS_PER_PAGE = 2;
 // The Webflow Blog page's list has a 10-item limit (5 pages of 2); older posts keep their own
 // pages (and sitemap entries) but aren't listed. Undefined = list every post.
-export const BLOG_LIST_LIMIT: number | undefined = 10;
+export const BLOG_LIST_LIMIT: number | undefined = undefined; // Healthy Paws: live lists every post
 export const postHref = (post: { id: string }) => `${BLOG_BASE}/${post.id}`;
 
 export function isPublished(post: CollectionEntry<"blog">, now = new Date()) {
@@ -27,7 +27,15 @@ export async function getAllPosts() {
   const posts = await getCollection("blog", (post) => showScheduled || isPublished(post));
   // Newest first, by Webflow's createdOn when the post has one (the Webflow list order), else pubDate.
   const key = (p: CollectionEntry<"blog">) => (p.data.createdOn ?? p.data.pubDate).valueOf();
-  return posts.sort((a, b) => key(b) - key(a));
+  // Healthy Paws: imported posts carry the live Blog list position (listOrder); new posts (no
+  // listOrder) go first, newest first.
+  return posts.sort((a, b) => {
+    const la = a.data.listOrder, lb = b.data.listOrder;
+    if (la != null && lb != null) return la - lb;
+    if (la != null) return 1;
+    if (lb != null) return -1;
+    return key(b) - key(a);
+  });
 }
 /** The posts the Blog page lists (Webflow's list limit applied). */
 export async function getListedPosts() {

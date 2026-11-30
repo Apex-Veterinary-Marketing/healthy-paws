@@ -1,28 +1,23 @@
 ---
-// 404 — the live Webflow 404 page: no header or footer, logo, "404", a short
-// message, Back To Home and the gallery-dog drawing (styled by styles/site.css). The logo isn't a
-// link. Webflow also serves this page for /search (the site has no search page).
+// 404 — the live Webflow 404 page (healthypawsinc.com/404, read 2026-11-29): Webflow's default utility
+// page, no header or footer — the "page not found" drawing, "Page Not Found" and one line of text.
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { getSiteInfo } from "../lib/data/site";
-
-const site = await getSiteInfo();
 ---
 
-<BaseLayout title="Not Found" titleTemplate="full" noindex bare breadcrumb={false}>
-  <div class="_404">
-    <div class="_404-logo">
-      {site.logoColor && <img src={site.logoColor} alt="" class="logo" />}
+<BaseLayout title="Not Found" titleTemplate="full" noindex bare breadcrumb={false} wfPage="624de2ee363be43c0d4a7673">
+  <div class="utility-page-wrap">
+    <div class="utility-page-content w-form">
+      <img src="/images/site/page-not-found.svg" alt="" />
+      <h1 class="utility-page-title">Page Not Found</h1>
+      <div>The page you are looking for doesn't exist or has been moved</div>
     </div>
-    <div class="container text-center w-container">
-      <h1 class="_404-heading">404</h1>
-      <div class="mt-1">Oops! The page your are looking for doesn't exist.</div>
-      <div class="cti-wrapper"><a href="/" class="button button-white w-button">Back To Home</a></div>
-    </div>
-    <div class="_404-graphic"><img src="/images/site/gallery-dog.png" alt="" width="594" height="267" /></div>
   </div>
 </BaseLayout>
 
 <style>
-  /* The live 404 shows the color logo at full opacity (the header's scroll fade doesn't apply here). */
-  ._404-logo .logo { opacity: 1; }
+  /* Webflow's utility-page rules (live shared stylesheet). Live uses an h2; ours is an h1 styled as
+     the h2 so the page has its one H1. */
+  .utility-page-wrap { justify-content: center; align-items: center; width: 100vw; max-width: 100%; height: 100vh; max-height: 100%; display: flex; }
+  .utility-page-content { text-align: center; flex-direction: column; width: 260px; display: flex; }
+  .utility-page-title { margin: 20px 0 10px; font-family: Montserrat, sans-serif; font-size: 32px; font-weight: 700; line-height: 36px; }
 </style>

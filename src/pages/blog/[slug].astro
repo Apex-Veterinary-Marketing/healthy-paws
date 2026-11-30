@@ -1,16 +1,17 @@
 ---
-// Blog post — the live Webflow "Blogs" template of Express Vets North Canton (styled by
-// styles/site.css): no banner — the title (h1.text-center) and the date (CMS "date") in a
-// section, the thumbnail, the post body, then "Our Latest Stories" (the 3 newest posts; on live
-// their links are "#", here they open the posts). No CTA band or location block. Schema and
-// author handling are the skeleton's (posts also arrive from the publish-from-issue automation).
-import { render } from "astro:content";
-import { Image } from "astro:assets";
+// /blog/<slug> — the live Webflow Blog Post template (div.main-wrapper of a live post, same markup and
+// data-w-ids) filled from src/content/blog. As on live: <title> = the CMS title tag, meta description =
+// meta description; under the H1 the post's date (empty on a few old posts, as on live); the
+// thumbnail is the hero's CSS background with the second date as a badge; "Our Latest Stories" is
+// the same three January 2025 posts on every post page (the live list), with their own images.
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import BlogCard from "../../components/BlogCard.astro";
+import { Image, getImage } from "astro:assets";
 import { getAllPosts } from "../../lib/data/blog";
-import { getDoctorBySlug } from "../../lib/data/doctors";
-import { formatPostDate } from "../../lib/utils/date";
+import { getSiteInfo } from "../../lib/data/site";
+import { withTrackingPhone } from "../../lib/utils/phone";
+import img_related_1 from "../../assets/pages/blog-post/related-1.avif";
+import img_related_2 from "../../assets/pages/blog-post/related-2.avif";
+import img_related_3 from "../../assets/pages/blog-post/related-3.avif";
 
 export async function getStaticPaths() {
   const posts = await getAllPosts();
@@ -18,81 +19,57 @@ export async function getStaticPaths() {
 }
 
 const { post } = Astro.props;
-const { Content } = await render(post);
-// Migrated Webflow posts carry their own <h1> in the body, so the title steps down to an h2 (same look via
-// .as-h1 in site-custom.css) and the page keeps a single H1 (Armando QA). Posts without a body H1
-// (publish-from-issue drops a leading H1) keep the title as the H1.
-const bodyHasH1 = /<h1[\s>]|^#\s/m.test(post.body ?? "");
-const TitleTag = bodyHasH1 ? "h2" : "h1";
-const author = post.data.author ? await getDoctorBySlug(post.data.author.id) : undefined;
-const byline = author ? author.data.shortName || author.data.name : post.data.authorName;
-// "Our Latest Stories": the three newest posts (this one included when it is one of them).
-const morePosts = (await getAllPosts()).slice(0, 3);
-
-const graph = [
-  {
-    "@type": "BlogPosting",
-    "@id": "#article",
-    headline: post.data.titleTag || post.data.name,
-    description: post.data.metaDescription || post.data.postSummary || undefined,
-    datePublished: post.data.pubDate.toISOString(),
-    author: author ? { "@id": `/doctors/${author.id}#person` } : post.data.authorName ? { "@type": "Person", name: post.data.authorName } : { "@id": "#business" },
-    publisher: { "@id": "#business" },
-  },
-];
+const site = await getSiteInfo();
+const thumb = post.data.postThumbnail ? (await getImage({ src: post.data.postThumbnail, width: 1600 })).src : undefined;
+const body = withTrackingPhone(post.body ?? "", site);
+const title = (post.data.titleTag ?? post.data.name).trim();
+const description = (post.data.metaDescription ?? "").trim();
 ---
 
-<BaseLayout
-  title={post.data.titleTag || post.data.name}
-  titleTemplate={post.data.titleTag ? "full" : "page"}
-  description={post.data.metaDescription || post.data.postSummary}
-  ogImage={post.data.postThumbnail}
-  ogImageAlt={post.data.thumbnailAlt}
-  ogType="article"
-  schemaGraph={graph}
-  breadcrumb={post.data.name}
->
-  <div class="general-section">
-    <div class="container w-container">
-      <TitleTag class="text-center as-h1">{post.data.name}</TitleTag>
-      <div class="post-metadata-wrapper" data-reveal data-reveal-tablet>
-        <div class:list={["author-wrapper", { hide: !byline }]}>
-          <div class:list={["author-text-block", { hide: !byline }]}>
-            <div class="written-by">Written by</div>
-            {author ? <a href={`/doctors/${author.id}`} class="author">{byline}</a> : <span class="author">{byline}</span>}
-          </div>
-        </div>
-        <div class:list={["meta-divider", { hide: !byline }]}></div>
-        <div class="post-date"><div>{post.data.monthLabel ?? formatPostDate(post.data.pubDate)}</div></div>
-      </div>
-    </div>
-  </div>
-
-  {post.data.postThumbnail && (
-    <div class="general-section">
-      <div class="container w-container">
-        <Image src={post.data.postThumbnail} alt={post.data.thumbnailAlt ?? ""} widths={[600, 1000, post.data.postThumbnail.width]} sizes={`(max-width: ${post.data.postThumbnail.width}px) 100vw, ${post.data.postThumbnail.width}px`} class="blog-main-image" loading="eager" />
-      </div>
-    </div>
-  )}
-
-  <div class="general-section">
-    <div class="container container-narrow w-container">
-      <div class="content-rt w-richtext"><Content /></div>
-    </div>
-  </div>
-
-  {morePosts.length > 0 && (
-    <div class="filled-section main-soft">
-      <div class="container w-container">
-        <h2 class="display-2 text-center">Our Latest Stories</h2>
-        <div class="blog-posts mt-3 w-dyn-list">
-          <div role="list" class="grid-3 w-dyn-items">
-            {morePosts.map((p) => <BlogCard post={p} />)}
-          </div>
-        </div>
-      </div>
-    </div>
-  )}
+<BaseLayout title={title} titleTemplate="full" wfPage="624de2ee363be425764a767b" description={description} ogImage={post.data.postThumbnail} ogType="article" breadcrumb={post.data.name}>
+<div class="main-wrapper">
+<div class="blog-post-hero">
+<div class="container">
+<h1 data-w-id="7f87fd87-ce56-d48c-42d3-f2ae68f89683" class="blog-title">{post.data.name}</h1>
+<div data-w-id="7f87fd87-ce56-d48c-42d3-f2ae68f89685" class="post-metadata-wrapper">
+<div class="post-date">
+{post.data.dateLabel ? <div>{post.data.dateLabel}</div> : <div class="w-dyn-bind-empty"></div>}</div></div>
+<div data-w-id="7f87fd87-ce56-d48c-42d3-f2ae68f89690" style={thumb ? `background-image:url("${thumb}")` : undefined} class="blog-thumbnail">
+<div class="blog-post-date">{post.data.thumbnailDateLabel}</div></div></div></div>
+<div class="generic-section">
+<div class="container w-container">
+<div class="page-rt w-richtext" set:html={body} /></div></div>
+<div class="related-blog-posts">
+<div class="container">
+<h2 class="text-center">Our Latest Stories</h2>
+<div class="margin-top-28px">
+<div class="blog-posts template-2 w-dyn-list">
+<div role="list" class="collection-list w-dyn-items">
+<div data-w-id="1fab8a73-f2fe-730d-b043-f27c53da2104" role="listitem" class="card blog-post w-dyn-item">
+<a href="/blog/january-winter-safety-tips-for-pets-keeping-your-pet-safe-and-warm-during-the-cold-months" class="blog-post-wrapper w-inline-block">
+<Image src={img_related_1} alt="" class="blog-post-image" />
+<div class="card-content">
+<h3 class="blog-post-title">Winter Safety Tips for Pets: Keeping Your Pet Safe and Warm During the Cold Months</h3>
+<p>Winter brings unique challenges for pet owners. In this blog, we share essential safety tips to help protect your pet from winter’s cold and potential dangers.</p>
+<div class="read-more-wrap">
+<div class="read-more-link">Read More</div>
+<img src="/images/site/large-arrow-icon.svg" alt="" class="arrow-large" /></div></div></a></div>
+<div data-w-id="1fab8a73-f2fe-730d-b043-f27c53da2104" role="listitem" class="card blog-post w-dyn-item">
+<a href="/blog/jnauary-the-importance-of-pet-dental-health-new-year-new-smiles" class="blog-post-wrapper w-inline-block">
+<Image src={img_related_2} alt="" class="blog-post-image" />
+<div class="card-content">
+<h3 class="blog-post-title">The Importance of Pet Dental Health: New Year, New Smiles</h3>
+<p>Dental health is often overlooked in pets, but it’s just as important as any other aspect of their well-being. This blog discusses the importance of dental care for pets and provides tips to get started.</p>
+<div class="read-more-wrap">
+<div class="read-more-link">Read More</div>
+<img src="/images/site/large-arrow-icon.svg" alt="" class="arrow-large" /></div></div></a></div>
+<div data-w-id="1fab8a73-f2fe-730d-b043-f27c53da2104" role="listitem" class="card blog-post w-dyn-item">
+<a href="/blog/jnauary-winter-grooming-tips-for-your-pet-how-to-keep-them-looking-their-best" class="blog-post-wrapper w-inline-block">
+<Image src={img_related_3} alt="" class="blog-post-image" />
+<div class="card-content">
+<h3 class="blog-post-title">Winter Grooming Tips for Your Pet: How to Keep Them Looking Their Best</h3>
+<p>Winter grooming isn’t just about aesthetics—it’s also important for your pet’s health and well-being. Learn how to keep your pet clean and comfortable as they navigate the colder weather.</p>
+<div class="read-more-wrap">
+<div class="read-more-link">Read More</div>
+<img src="/images/site/large-arrow-icon.svg" alt="" class="arrow-large" /></div></div></a></div></div></div></div></div></div></div>
 </BaseLayout>
-
