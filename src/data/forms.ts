@@ -49,12 +49,12 @@
 // Healthy Paws (2026-11-29): forms 1066-1071, duplicated from the [PRACTICE] templates 803/806/804
 // with fields matched to the live Webflow forms; notifications to info@healthypawsinc.com.
 export const gravityFormEmbeds: Record<string, string> = {
-  "reputation-feedback": '<iframe src="//onboarding.apexveterinarymarketing.com/gfembed/?f=1066" width="100%" height="700" frameBorder="0" class="gfiframe"></iframe>', // 803: review popup step 3 + /howd-we-do
-  "general-request": '<iframe src="//onboarding.apexveterinarymarketing.com/gfembed/?f=1067" width="100%" height="700" frameBorder="0" class="gfiframe"></iframe>', // 806 (no phone, as live): /general-requests
-  "client-feedback": '<iframe src="//onboarding.apexveterinarymarketing.com/gfembed/?f=1068" width="100%" height="700" frameBorder="0" class="gfiframe"></iframe>', // 806 (no phone, as live): /client-feedback
-  "hablamos-espanol": '<iframe src="//onboarding.apexveterinarymarketing.com/gfembed/?f=1069" width="100%" height="600" frameBorder="0" class="gfiframe"></iframe>', // 806 in Spanish: /hablamos-espanol
-  "address-change": '<iframe src="//onboarding.apexveterinarymarketing.com/gfembed/?f=1070" width="100%" height="1400" frameBorder="0" class="gfiframe"></iframe>', // 806 + old/new address, date, SMS consent: /policies/address-change
-  "new-patient": '<iframe src="//onboarding.apexveterinarymarketing.com/gfembed/?f=1071" width="100%" height="2400" frameBorder="0" class="gfiframe"></iframe>', // 804: /policies/new-client (live's New Client buttons were a 404)
+  "reputation-feedback": `<iframe src="//onboarding.apexveterinarymarketing.com/gfembed/?f=1066" width="100%" height="700" frameBorder="0" class="gfiframe"></iframe>`, // 803: review popup step 3 + /howd-we-do
+  "general-request": `<iframe src="//onboarding.apexveterinarymarketing.com/gfembed/?f=1067" width="100%" height="700" frameBorder="0" class="gfiframe"></iframe>`, // 806 (no phone, as live): /general-requests
+  "client-feedback": `<iframe src="//onboarding.apexveterinarymarketing.com/gfembed/?f=1068" width="100%" height="700" frameBorder="0" class="gfiframe"></iframe>`, // 806 (no phone, as live): /client-feedback
+  "hablamos-espanol": `<iframe src="//onboarding.apexveterinarymarketing.com/gfembed/?f=1069" width="100%" height="600" frameBorder="0" class="gfiframe"></iframe>`, // 806 in Spanish: /hablamos-espanol
+  "address-change": `<iframe src="//onboarding.apexveterinarymarketing.com/gfembed/?f=1070" width="100%" height="1400" frameBorder="0" class="gfiframe"></iframe>`, // 806 + old/new address, date, SMS consent: /policies/address-change
+  "new-patient": `<iframe src="//onboarding.apexveterinarymarketing.com/gfembed/?f=1071" width="100%" height="2400" frameBorder="0" class="gfiframe"></iframe>`, // 804: /policies/new-client (live's New Client buttons were a 404)
 };
 
 export const formEndpoints: Record<string, string | undefined> = {};
