@@ -3,9 +3,11 @@
 // webflow-migrations/_tools/astroize.py with ASTROIZE_KEEP_IX=1: markup, ids, class names and the
 // data-w-id / inline IX start styles are Webflow's, so styles/site.css styles it and
 // src/scripts/ix2-lite.ts replays the site's own interactions. SEO title/description are live's.
-// Live quirks kept: no H1 on the page; the "Under construction / Coming soon" gallery tile; the Hours
-// link that dials (321) 406-1618 (template leftover); the address link goes nowhere (href="#");
-// the first "REQUEST A VISIT" button opens the Vetter portal without its vetId (as on live).
+// Changed from live (Armando QA, one H1 per page): live has no H1; the "SERVING Miami-Dade County." title
+// is the H1 instead of an h2 (its .section-title class gives it the same look). The Hours link dials the
+// practice phone (live: (321) 406-1618, a template leftover). Live quirks kept: the "Under construction /
+// Coming soon" gallery tile; the address link goes nowhere (href="#"); the first "REQUEST A VISIT" button
+// opens the Vetter portal without its vetId (as on live).
 // The hero background video is self-hosted (public/videos); the Vimeo video stays an embedly iframe.
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { Image } from "astro:assets";
@@ -30,7 +32,7 @@ const tel = phoneHref(site);
 <div class="container">
 <div class="compound-title">
 <div class="pre-title slide-in">Owner-Operated with a Great Team</div>
-<h2 class="section-title slide-in-2"><strong>SERVING Miami-Dade County.</strong><br /></h2></div>
+<h1 class="section-title slide-in-2"><strong>SERVING Miami-Dade County.</strong><br /></h1></div>
 <div class="section-tagline slide-in-3">We are a full-service mobile animal hospital in Miami. We understand that your pet is an integral member of your family, and as a result, we are devoted to practicing compassionate and contemporary medicine. We treat your pet like they are one of our own, using the latest technology for a high-touch, high-care experience.</div>
 <div class="gallery-grid mt">
 <div class="gallery-coming-soon">

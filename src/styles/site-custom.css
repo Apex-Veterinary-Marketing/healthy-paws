@@ -47,8 +47,19 @@ body .uwy.userway_p1 .userway_buttons_wrapper {
 @media only screen and (min-width: 200px) and (max-width: 767px) {
   body .uwy.userway_p1 .userway_buttons_wrapper {
     top: auto !important;
-    right: -2.5em !important;
+    /* Live: right -2.5em, bottom 70px — the button then overlaps the top of the phone callbar by 13px
+       and pokes 8px past the screen edge. Armando's mobile QA: fix it even though Webflow has it. */
+    right: -2em !important;
     left: auto !important;
-    bottom: 70px !important;
+    bottom: 92px !important;
   }
+}
+
+/* One H1 per page (Armando QA): a body heading demoted from h1 keeps live's h1 look. */
+h2.as-h1 {
+  margin-top: 20px;
+  margin-bottom: 10px;
+  font-size: 38px;
+  line-height: 44px;
+  font-weight: 700;
 }

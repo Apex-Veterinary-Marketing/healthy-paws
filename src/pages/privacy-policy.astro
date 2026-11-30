@@ -3,6 +3,8 @@
 // with ASTROIZE_KEEP_IX=1 (Healthy Paws, 2026-11-29; scripts/migration/gen_page.py): markup, copy,
 // data-w-id and inline IX start styles are Webflow's; styles/site.css styles it and
 // src/scripts/ix2-lite.ts replays the interactions. SEO title/description are live's.
+// Changed from live (one H1 per page): the policy text's own "Privacy Policy" heading is an h2 styled
+// like live's h1 (.as-h1 in styles/site-custom.css); the banner keeps the H1.
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { Image } from "astro:assets";
 import { getSiteInfo } from "../lib/data/site";
@@ -25,7 +27,7 @@ const tel = phoneHref(site);
 <div class="container">
 <div class="w-richtext">
 <h3>Privacy &amp; Data Management Policy</h3>
-<h1>Privacy Policy</h1>
+<h2 class="as-h1">Privacy Policy</h2>
 <p>Your information and privacy are important to you and to Healthy Paws Mobile Vet. This Privacy Policy explains when it applies, how we use and do not use your information, and how we keep it safe.</p>
 <p>This Privacy Policy is effective January 9, 2026 and applies to Healthy Paws Mobile Vet and its affiliates. In this Privacy Policy, references to “Healthy Paws Mobile Vet,” “affiliates,” “we,” “us,” or “our” refer to “Healthy Paws Mobile Vet”</p>
 <h3>Definition of Personal Data</h3>

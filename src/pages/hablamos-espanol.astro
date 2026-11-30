@@ -3,6 +3,8 @@
 // with ASTROIZE_KEEP_IX=1 (Healthy Paws, 2026-11-29; scripts/migration/gen_page.py): markup, copy,
 // data-w-id and inline IX start styles are Webflow's; styles/site.css styles it and
 // src/scripts/ix2-lite.ts replays the interactions. SEO title/description are live's.
+// Changed from live (Armando QA, one H1 per page): live has no H1 here; the first section title is the
+// H1 instead of an h2 (its class gives it the same look).
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { Image } from "astro:assets";
 import GravityFormIframe from "../components/GravityFormIframe.astro";
@@ -26,7 +28,7 @@ const tel = phoneHref(site);
 <div class="container">
 <div id="content" class="anchor"></div>
 <div class="compound-title">
-<h2 class="section-title slide-in-2">¡Hablamos Español!</h2></div>
+<h1 class="section-title slide-in-2">¡Hablamos Español!</h1></div>
 <div class="slide-in-3 text-center w-richtext">
 <p>Como práctica móvil, nuestro objetivo es servir a la mayor parte del sur de Florida. Actualmente estamos prestando nuestros servicios en el condado de Miami-Dade. Entendemos que nuestros padres de mascotas son diversos y es por eso que nuestro equipo habla español.</p>
 <p>Ofrecemos un conjunto completo de servicios veterinarios móviles para animales pequeños, pollos, vacas, cabras, ovejas, conejos, cerdos y caballos. ¡Lo hacemos todo!</p>
