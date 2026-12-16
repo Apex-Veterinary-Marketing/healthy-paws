@@ -121,7 +121,7 @@ export const siteInfo: SiteInfo = {
   googleRating: 4.8,
   googleWidgetId: "ChIJQx_29rXp2YgRIn12FpeTVCo",
   cityState: "Miami, FL",
-  url: "https://www.healthypawsinc.com",
+  url: "https://healthypawsinc.com",
   logoColor: "/images/pages/header/logo.svg",
   gtmId: "GTM-N6JBD2K8",
   pharmacyUrl:
